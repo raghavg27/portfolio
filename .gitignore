@@ -61,3 +61,4 @@ yarn-error.log*
 
 # agent tooling scratch
 .playwright-mcp/
+profile.yml
