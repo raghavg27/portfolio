@@ -29,16 +29,16 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
-// A prefilled email. Every service card gets its own subject line from this.
-const mailto = (subject) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Hi Raghav,\n\n")}`;
+// Google Calendar booking page. Every call to action points here, because many
+// visitors have no mail client set up and a mailto link would do nothing.
+const bookingUrl = "https://calendar.app.google/iN3waBnLenQsj1cq8";
 
 // Call-to-action buttons. `download` renders the anchor with a download attribute;
 // `external` opens in a new tab. Used by Hero, Masthead, MobileNav and Colophon.
 export const cta = {
-  // The hook. Primary button in the hero and the mobile menu.
-  upgrade: { label: "Get yourself upgraded", href: mailto("Get me upgraded"), arw: "↗" },
-  email: { label: "Contact me", href: mailto("Work with Raghav"), arw: "↗" },
+  // Primary button in the hero and the mobile menu.
+  book: { label: "Book a 20-min call", href: bookingUrl, external: true, arw: "↗" },
+  start: { label: "Start a project", href: bookingUrl, external: true, arw: "↗" },
   whatsapp: {
     label: "WhatsApp",
     href: `https://wa.me/${site.phoneHref.replace("+", "")}`,
@@ -183,13 +183,13 @@ const serviceList = [
   },
   {
     slug: "security",
-    name: "Security & compliance audit",
-    line: "An application security review from someone who has spent five years breaking software before users could — plus readiness reviews against SOC 2, ISO 27001, GDPR and India's DPDP Act, so the formal audit holds no surprises.",
+    name: "Application security audit",
+    line: "An application security review from someone who has spent five years breaking software before users could.",
     deliverables: [
       "Authorization matrix, tested rather than assumed",
       "IDOR / enumeration and replay checks",
       "Security headers and dependency review",
-      "SOC 2 · ISO 27001 · GDPR · DPDP gap assessment",
+      "Clear findings ranked by risk, with fixes",
     ],
     proof: { label: "Squared Up — authz matrix", href: "/work/squared-up" },
     turnaround: "1–3 weeks",
@@ -224,12 +224,12 @@ const serviceList = [
 
 export const services = serviceList.map((s) => ({
   ...s,
-  href: mailto(`Project: ${s.name}`),
+  href: bookingUrl,
 }));
 
 export const servicesSection = {
   folio: `§ Services · ${services.length}`,
-  link: { ...cta.upgrade, label: "Not sure which? Get yourself upgraded" },
+  link: { ...cta.book, label: "Not sure which? Book a 20-min call" },
 };
 
 // -----------------------------------------------------------------------------
