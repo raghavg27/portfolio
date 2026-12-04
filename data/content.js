@@ -980,6 +980,43 @@ export const roles = [
   },
 ];
 
+export const testimonials = [
+  {
+    quote:
+      "Raghav was with us from the early days. He helped build Shway from scratch and never waited to be told what to do. If something needed building, he would figure it out and get it done. If we planned on doing 10 things, he would always end up doing 20!",
+    name: "Nitin Singhal",
+    role: "Founder & CEO, Shway",
+    href: "https://in.linkedin.com/in/nitin-singhal-10s",
+  },
+  {
+    quote:
+      "Raghav is the kind of person you want on a team. He picked things up fast and asked the right questions. His work was always solid. Always approachable and easy to work with.",
+    name: "Vaibhav Jayant",
+    role: "Colleague & Senior Developer, Grey Orange",
+    href: "https://in.linkedin.com/in/vaibhav-jayant",
+  },
+  {
+    quote:
+      "Customers trusted Raghav. If something broke, he would stay on it until it was fixed, and he explained things so clearly that even frustrated clients ended the call feeling looked after. He made my job a lot easier, honestly.",
+    name: "Surbhi Daga",
+    role: "Delivery Manager, Yellow.ai",
+    href: "https://in.linkedin.com/in/surbhidaga",
+  },
+];
+
+// Links to a page that Claude wrote about the owner. Rendered by ClaudeSays.
+export const claudeSays = {
+  folio: "§ A second opinion",
+  intro:
+    "I use Claude every day to build and to check my work. So I asked it a plain question: what do you make of the person you work with? Here is its answer, in its own words.",
+  label: "Written by Claude",
+  link: {
+    label: "Read what Claude says about me",
+    href: "https://claude.ai/artifact/Dx5FVMqTkF1ZMpoFXGyh9m",
+    arw: "↗",
+  },
+};
+
 export const skills = {
   note:
     "Full-stack, end to end: the interface, the API, the data, the AI layer, and the test-and-deploy chain that keeps it all running.",

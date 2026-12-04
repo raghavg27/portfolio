@@ -532,6 +532,42 @@ code.ic{font-family:var(--mono);font-size:.82em;
 .workrow .go .arw{display:inline-block;transition:transform .3s var(--ease)}
 .workrow:hover .go .arw{transform:translateX(4px)}
 
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;
+  padding:1.9rem clamp(1.2rem,2.4vw,2rem);border-left:1px solid var(--rule-soft);
+  transition:background .35s var(--ease)}
+.quote:first-child{border-left:0;padding-left:0}
+.quote:hover{background:color-mix(in srgb, var(--paper-2) 55%, transparent)}
+.quote blockquote{margin:0;font-family:var(--display);font-weight:340;font-size:clamp(1.05rem,1.35vw,1.2rem);
+  line-height:1.5;color:var(--ink-soft)}
+.quote blockquote::before{content:"\201C";display:block;font-weight:600;font-size:2.6rem;line-height:.8;
+  color:var(--accent);margin-bottom:.5rem}
+.quote .who{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.quote .who b{display:block;color:var(--ink);font-weight:700;letter-spacing:.14em}
+.quote .who a{display:inline-block;margin-top:.5rem;color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:2px}
+.quote .who a:hover{border-bottom-color:var(--accent)}
+
+/* ---------- claude says ---------- */
+.claude{background:var(--ink);color:var(--paper);border-bottom:1px solid var(--ink)}
+.claude .sechead{border-color:rgba(240,237,232,.25)}
+.claude .sechead .folio{color:var(--accent-soft)}
+.claude .sechead h2 em{color:var(--accent-soft)}
+.claude-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.claude-grid p{margin:0;font-size:clamp(1.1rem,1.7vw,1.4rem);line-height:1.45;max-width:46ch;color:rgba(240,237,232,.85)}
+.claude-card{display:block;padding:1.6rem;border:1px solid rgba(240,237,232,.3);
+  transition:border-color .3s var(--ease),background .3s var(--ease)}
+.claude-card:hover{border-color:var(--accent-soft);background:rgba(240,237,232,.05)}
+.claude-card .tag{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.64rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent-soft)}
+.claude-card .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-soft);
+  animation:claudePulse 2.4s ease-in-out infinite}
+.claude-card .go{display:block;margin-top:1.1rem;font-family:var(--display);font-weight:400;
+  font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.2}
+.claude-card .go .arw{display:inline-block;transition:transform .3s var(--ease)}
+.claude-card:hover .go .arw{transform:translate(3px,-3px)}
+@keyframes claudePulse{50%{opacity:.25}}
+
 /* ---------- reveal / stagger ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -564,6 +600,10 @@ code.ic{font-family:var(--mono);font-size:.82em;
   .law:first-child{border-top:0}
   .ventures-grid{grid-template-columns:1fr}
   .role{grid-template-columns:1fr;gap:1.2rem}
+  .quotes{grid-template-columns:1fr}
+  .quote,.quote:first-child{border-left:0;padding:1.6rem 0;border-top:1px solid var(--rule-soft)}
+  .quote:first-child{border-top:0}
+  .claude-grid{grid-template-columns:1fr}
   .skills-wrap{grid-template-columns:1fr}
   .system-decisions{grid-template-columns:1fr}
 }
