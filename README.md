@@ -70,6 +70,10 @@ The easiest path, since you already use GitHub:
 In the Vercel project: **Settings → Domains → Add**, then point the DNS records
 Vercel gives you at your domain. HTTPS is issued automatically.
 
+The live domain is `raghavbuilds.online`. Add `build-with-raghav.vercel.app` to the
+same Vercel project as well. Then `next.config.mjs` sends every old link to the new
+domain with a permanent redirect.
+
 ## Accessibility and polish
 
 - Respects `prefers-reduced-motion` (animations and smooth scroll disable cleanly)

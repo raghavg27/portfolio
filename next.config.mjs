@@ -7,7 +7,16 @@ const nextConfig = {
   allowedDevOrigins: ["192.168.0.146", "*.local", "*.localhost"],
   async redirects() {
     // Recruiters guess /cv as often as /resume.
-    return [{ source: "/cv", destination: "/resume", permanent: true }];
+    return [
+      { source: "/cv", destination: "/resume", permanent: true },
+      // The site moved to its own domain. Keep every old link working.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "build-with-raghav.vercel.app" }],
+        destination: "https://raghavbuilds.online/:path*",
+        permanent: true,
+      },
+    ];
   },
 };
 

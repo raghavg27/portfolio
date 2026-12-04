@@ -13,7 +13,7 @@ export const site = {
   linkedin: "https://linkedin.com/in/raghavg27/",
   phone: "+91 98184 76527",
   phoneHref: "+919818476527",
-  url: "https://build-with-raghav.vercel.app",
+  url: "https://raghavbuilds.online",
   location: "Delhi–NCR, India",
   resume: "/Raghav-Gupta-Resume.pdf",
   year: 2026,
