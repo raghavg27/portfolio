@@ -931,6 +931,7 @@ export const systemDesigns = systems.picks.map(({ slug, concerns }) => {
 export const roles = [
   {
     co: "Handshake AI",
+    line: "I build Dockerised test environments that show how well AI coding agents plan, act and recover from their own mistakes.",
     role: "QA Engineer — AI Agent Evaluation (Contract)",
     dates: "Mar 2026 — Present",
     loc: "Remote",
@@ -943,6 +944,7 @@ export const roles = [
   },
   {
     co: "Grey Orange",
+    line: "I built automated regression suites for warehouse and robot software, which cut manual testing effort by 60 to 70 percent.",
     role: "Software Engineer — QA / SDET",
     dates: "Sep 2025 — Dec 2025",
     loc: "Gurugram, India",
@@ -956,6 +958,7 @@ export const roles = [
   },
   {
     co: "Shway",
+    line: "I built the social events app from zero and shipped it to the App Store and Google Play, where real people use it to meet up. I own it end to end, I cut some screens from over a second to about 30 milliseconds, and I act on live user feedback.",
     role: "Software Engineer — Quality Assurance",
     dates: "Jun 2023 — Sep 2025",
     loc: "Remote",
@@ -969,6 +972,7 @@ export const roles = [
   },
   {
     co: "Yellow.ai",
+    line: "I tested and signed off chatbot releases for enterprise clients before they went live.",
     role: "Customer Success Engineer",
     dates: "Jul 2021 — Jun 2023",
     loc: "Remote",

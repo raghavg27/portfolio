@@ -252,22 +252,13 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
   font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;color:var(--accent)}
 
 /* ---------- the record ---------- */
-.record{display:grid;gap:0}
-.role{display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:clamp(1rem,4vw,3rem);
-  padding:2.4rem clamp(.6rem,1.5vw,1rem);margin-inline:clamp(-1rem,-1.5vw,-.6rem);
-  border-top:1px solid var(--rule);transition:background .35s var(--ease)}
-.record .role:first-child{border-top:1px solid var(--ink)}
+.record{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.role{padding:2rem clamp(.8rem,1.5vw,1.4rem) 2rem 0;border-left:1px solid var(--rule);padding-left:clamp(.8rem,1.5vw,1.4rem);
+  transition:background .35s var(--ease)}
+.role:first-child{border-left:0;padding-left:0}
 .role:hover{background:color-mix(in srgb, var(--paper-2) 50%, transparent)}
-.role .meta .co{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:-.01em;line-height:1.05}
-.role .meta .rl{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:.6rem}
-.role .meta .dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--muted);margin-top:.5rem}
-.role .meta .loc{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--muted);margin-top:.25rem}
-.role ul{margin:0;padding:0;list-style:none}
-.role li{position:relative;padding-left:1.5em;margin-bottom:.9rem;color:var(--ink-soft)}
-.role li:last-child{margin-bottom:0}
-.role li::before{content:"—";position:absolute;left:0;color:var(--accent);transition:transform .3s var(--ease)}
-.role li:hover::before{transform:translateX(3px)}
-.role li b{color:var(--ink);font-weight:600}
+.role .co{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:-.01em;line-height:1.05;margin-bottom:1rem}
+.role p{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
 
 /* ---------- skills ---------- */
 .skills-wrap{display:grid;grid-template-columns:1.1fr 2fr;gap:clamp(1.4rem,4vw,3rem)}
@@ -599,7 +590,9 @@ code.ic{font-family:var(--mono);font-size:.82em;
   .law{border-left:0;border-top:1px solid var(--rule-soft);padding:1.6rem 0}
   .law:first-child{border-top:0}
   .ventures-grid{grid-template-columns:1fr}
-  .role{grid-template-columns:1fr;gap:1.2rem}
+  .record{grid-template-columns:repeat(2,1fr)}
+  .role:nth-child(odd){border-left:0;padding-left:0}
+  .role:nth-child(n+3){border-top:1px solid var(--rule)}
   .quotes{grid-template-columns:1fr}
   .quote,.quote:first-child{border-left:0;padding:1.6rem 0;border-top:1px solid var(--rule-soft)}
   .quote:first-child{border-top:0}
@@ -627,6 +620,9 @@ code.ic{font-family:var(--mono);font-size:.82em;
   .figures .fig:first-child{border-top:0}
   .skill-cols{column-gap:1.4rem;font-size:.76rem}
   .services-grid{grid-template-columns:1fr}
+  .record{grid-template-columns:1fr}
+  .role,.role:nth-child(odd){border-left:0;padding-left:0}
+  .role:nth-child(n+2){border-top:1px solid var(--rule)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
