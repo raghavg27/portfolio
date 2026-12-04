@@ -116,7 +116,7 @@ export default function MobileNav() {
           </nav>
 
           <div className="mobile-cta">
-            <CtaButton item={cta.upgrade} variant="primary" />
+            <CtaButton item={cta.book} variant="primary" />
             <CtaButton item={cta.whatsapp} />
           </div>
 

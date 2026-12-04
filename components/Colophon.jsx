@@ -6,12 +6,12 @@ export default function Colophon() {
     <footer id="contact" className="colophon">
       <div className="wrap">
         <p className="big reveal">
-          Get yourself <em>upgraded</em> — contact me.
+          Have a project? <em>Book a call.</em>
         </p>
 
         <div className="cta invert reveal">
           <div className="cta-row">
-            <CtaButton item={cta.email} variant="primary" />
+            <CtaButton item={cta.start} variant="primary" />
             <CtaButton item={cta.whatsapp} />
             <CtaButton item={cta.linkedin} />
             <CtaButton item={cta.resume} variant="ghost" />

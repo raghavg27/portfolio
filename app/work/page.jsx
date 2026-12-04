@@ -26,8 +26,7 @@ export default function WorkIndex() {
     <>
       <Motion />
       <PageBar backLabel="← Raghav Gupta">
-        <CtaButton item={cta.email} />
-        <CtaButton item={cta.upgrade} variant="primary" />
+        <CtaButton item={cta.book} variant="primary" />
       </PageBar>
 
       <div className="worklist">
