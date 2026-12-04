@@ -80,7 +80,7 @@ export const hero = {
   figures: [
     { n: "5 yrs", lines: ["Owning quality", "across QA, SDET & AI eval roles"] },
     { n: "4", lines: ["Products shipped solo", "from spec to working software"] },
-    { n: "0", lines: ["Critical production defects", "across feature releases"] },
+    { n: "3", lines: ["Open-source projects", "code and history public on GitHub"] },
   ],
   nowBuilding: [
     { label: "Squared Up", href: "/work/squared-up" },
