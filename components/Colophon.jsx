@@ -6,7 +6,7 @@ export default function Colophon() {
     <footer id="contact" className="colophon">
       <div className="wrap">
         <p className="big reveal">
-          Have a project? <em>Book a call.</em>
+          Have something in mind? <em>Pick a time, book a call.</em>
         </p>
 
         <div className="cta invert reveal">
