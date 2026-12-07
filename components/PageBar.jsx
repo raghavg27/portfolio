@@ -1,6 +1,6 @@
 // The slim bar at the top of the pages that sit outside the long scroll
-// (/work and /work/[slug]). Reuses the `.resume-bar` styles from globals.css —
-// the CV page has the same job and the same shape.
+// (/work and /work/[slug]). Its styles are the
+// `.resume-bar` rules in globals.css.
 export default function PageBar({
   backHref = "/",
   backLabel = "← Back to the site",

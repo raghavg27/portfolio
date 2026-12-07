@@ -1,6 +1,7 @@
 import { Fraunces, Newsreader, Space_Mono } from "next/font/google";
 
 import { services, site } from "@/data/content";
+import CvModal from "@/components/CvModal";
 import "./globals.css";
 
 // Self-hosted at build time — no request leaves the page for a font, and no
@@ -133,6 +134,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
         />
         {children}
+        <CvModal />
       </body>
     </html>
   );

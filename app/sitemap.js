@@ -1,9 +1,8 @@
 import { allStudies, site } from "@/data/content";
 
-// Emitted at /sitemap.xml. Every route on the site is static and known at
-// build time, so the whole map is one array: the long page, the CV, the case
-// study index and one entry per study. `/cv` is a permanent redirect and is
-// deliberately left out.
+// Emitted at /sitemap.xml. Every page on the site is static and known at build
+// time, so the whole map is one array: the long page, the case study index and
+// one entry per study.
 export default function sitemap() {
   const lastModified = new Date();
 
@@ -21,11 +20,5 @@ export default function sitemap() {
       changeFrequency: "yearly",
       priority: 0.7,
     })),
-    {
-      url: `${site.url}/resume`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
   ];
 }

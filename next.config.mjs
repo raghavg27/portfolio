@@ -5,10 +5,15 @@ const nextConfig = {
   // lands, so `.reveal { opacity: 0 }` sticks and the page renders blank below
   // the masthead. Dev-only; ignored by the production build.
   allowedDevOrigins: ["192.168.0.146", "*.local", "*.localhost"],
+  // The CV route reads this file at run time, so it must ship with the function.
+  outputFileTracingIncludes: {
+    "/api/cv": ["./private/**/*"],
+  },
   async redirects() {
-    // Recruiters guess /cv as often as /resume.
     return [
-      { source: "/cv", destination: "/resume", permanent: true },
+      // The CV page is gone. Send old links to the footer, which has the CV button.
+      { source: "/cv", destination: "/#contact", permanent: false },
+      { source: "/resume", destination: "/#contact", permanent: false },
       // The site moved to its own domain. Keep every old link working.
       {
         source: "/:path*",

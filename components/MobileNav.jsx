@@ -109,10 +109,10 @@ export default function MobileNav() {
               <span className="idx">{String(nav.length + 1).padStart(2, "0")}</span>
               Case studies
             </a>
-            <a href={site.resume} download>
+            <button type="button" data-cv onClick={close}>
               <span className="idx">{String(nav.length + 2).padStart(2, "0")}</span>
               CV
-            </a>
+            </button>
           </nav>
 
           <div className="mobile-cta">

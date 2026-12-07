@@ -28,7 +28,6 @@ export function GET() {
     `- Email: ${site.email}`,
     `- LinkedIn: ${site.linkedin}`,
     `- GitHub: ${site.github}`,
-    `- CV: ${site.url}/resume`,
     "",
   ].join("\n");
 
