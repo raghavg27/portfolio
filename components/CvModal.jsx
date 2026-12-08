@@ -55,7 +55,7 @@ export default function CvModal() {
         <p role="status">Sent. Please check your inbox, and your spam folder too.</p>
       ) : (
         <form onSubmit={onSubmit}>
-          <p>Enter your details and I will email the CV to you.</p>
+          <p>Enter your details and I will email the CV to you right away.</p>
           <label>
             Name
             <input name="name" required maxLength={80} autoComplete="name" />
