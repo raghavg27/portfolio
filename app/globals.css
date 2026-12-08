@@ -136,6 +136,7 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
 .sechead h2{font-family:var(--display);font-weight:340;font-size:clamp(1.9rem,4.2vw,3rem);
   line-height:1.02;letter-spacing:-.01em;margin:0;max-width:20ch;text-wrap:balance}
 .sechead h2 em{font-style:italic;color:var(--accent);font-weight:400}
+@media(min-width:861px){.sechead h2{text-align:right}}
 
 /* animated top rule */
 .ruled{position:relative}
