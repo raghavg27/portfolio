@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { method } from "@/data/content";
 
 export default function Method() {
@@ -7,7 +8,7 @@ export default function Method() {
         <div className="sechead reveal">
           <span className="folio">{method.folio}</span>
           <h2>
-            AI for the speed. <em>Proof</em> for the rest.
+            How a project <em>runs</em>.
           </h2>
         </div>
 
@@ -19,6 +20,17 @@ export default function Method() {
               <div className="no">{step.no}</div>
               <h3>{step.h}</h3>
               <p>{step.p}</p>
+              {step.example && (
+                <p>
+                  <Link className="example" href={step.example.href}>
+                    {step.example.label}
+                  </Link>
+                </p>
+              )}
+              <div className="get">
+                <span className="no">What you get</span>
+                {step.get}
+              </div>
             </div>
           ))}
         </div>
