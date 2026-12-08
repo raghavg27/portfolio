@@ -57,3 +57,11 @@ test("home page lists live work in order, counts seven, and shows hobby work", (
     ["Hisaab", "https://hisaab-liart-kappa.vercel.app", "https://github.com/raghavg27/hisaab"],
   ]);
 });
+
+test("new case studies claim only what their code does", () => {
+  const text = (slug) => JSON.stringify(caseStudies.find((c) => c.slug === slug));
+  // GitIssue checks only the listed screen names, not the title or body that the model writes.
+  assert.doesNotMatch(text("gitissue"), /cannot invent|how well the model listens|screen names that are really in the code/);
+  // Some Wishcode reads query tables directly from the server.
+  assert.doesNotMatch(text("wishcode"), /Every read and write goes through functions/);
+});

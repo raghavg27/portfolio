@@ -417,7 +417,7 @@ Postgres functions  (only the server can run them)
       {
         n: "02",
         h: "The browser never talks to the database.",
-        p: "Row-level security is on for the tables and there are no policies, so the public key can read and write nothing. Every read and write goes through functions that only the server can run.",
+        p: "Row-level security is on for the tables and there are no policies, so the public key can read and write nothing. Every write goes through functions that only the server can run, and every read goes through the server.",
       },
       {
         n: "03",
@@ -573,7 +573,7 @@ backend/domain/    pure Python — zero Django imports
     tag: "Spoken bug reports to GitHub issues",
     status: "Live · open source",
     card:
-      "Say what went wrong and GitIssue writes the GitHub issue. It follows the issue template of the repository, uses screen names that are really in the code and looks for duplicates first. Nothing goes to GitHub until you tap Post.",
+      "Say what went wrong and GitIssue writes the GitHub issue. It follows the issue template of the repository, checks its list of screen names against the code and looks for duplicates first. Nothing goes to GitHub until you tap Post.",
     meta: [
       ["Stack", "Next.js · Supabase · Groq · Gemini"],
       ["Posting", "Only after you approve"],
@@ -601,7 +601,7 @@ backend/domain/    pure Python — zero Django imports
    │
    ▼
 One AI call         Groq first, Gemini as backup
-   │  keep only screen names and labels that exist
+   │  check the screen name list and the labels
    ▼
 Preview             edit, or ask for a change
    │  you tap Post
@@ -611,8 +611,8 @@ Preview             edit, or ask for a change
     decisions: [
       {
         n: "01",
-        h: "The AI cannot invent a screen.",
-        p: "A screen name stays in the draft only if it appears in the code that was scanned. Labels follow the same rule: only a label that the template or recent issues already use is kept. The check is plain code, so it does not depend on how well the model listens.",
+        h: "Screen names are checked against the code.",
+        p: "The model is told to use only names from the scanned code. The draft lists the screen names that it used, and a name stays in that list only if it appears in that code. Labels follow the same rule: only a label that the template or recent issues already use is kept.",
       },
       {
         n: "02",
