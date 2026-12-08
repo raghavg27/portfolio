@@ -1,7 +1,7 @@
 import { services, servicesSection } from "@/data/content";
 
-// First section under the hero. Each card carries its own prefilled email and,
-// where one exists, a link to the work on this site that proves the service.
+// First section under the hero. Where work exists, each card links to the work on
+// this site that proves the service.
 export default function Services() {
   const { link } = servicesSection;
 
@@ -35,9 +35,6 @@ export default function Services() {
                     {s.proof.label} <span className="arw">→</span>
                   </a>
                 ) : null}
-                <a className="ask" href={s.href}>
-                  Ask about this <span className="arw">↗</span>
-                </a>
               </div>
             </article>
           ))}

@@ -218,10 +218,8 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
 .service-links{display:flex;flex-direction:column;gap:.6rem;font-family:var(--mono);font-size:.64rem;
   letter-spacing:.04em}
 .service-links a{color:var(--accent)}
-.service-links .ask{font-weight:700}
 .service-links .arw{display:inline-block;transition:transform .3s var(--ease)}
 .service-links .proof-link:hover .arw{transform:translateX(4px)}
-.service-links .ask:hover .arw{transform:translate(3px,-3px)}
 
 /* ---------- systems ---------- */
 .systems-list{border-top:1.5px solid var(--ink)}

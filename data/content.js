@@ -120,9 +120,8 @@ export const now = {
 // work that already exists on this site; a service with nothing to point at
 // gets `proof: null` rather than an invented example. `turnaround` is optional
 // and rendered only when present — only put a number here you can stand behind.
-// `href` (a prefilled email) is added below from the service name.
 // -----------------------------------------------------------------------------
-const serviceList = [
+export const services = [
   {
     slug: "websites",
     name: "Website design & build",
@@ -227,11 +226,6 @@ const serviceList = [
     turnaround: "2–4 weeks for a first suite in CI",
   },
 ];
-
-export const services = serviceList.map((s) => ({
-  ...s,
-  href: bookingUrl,
-}));
 
 export const servicesSection = {
   folio: `§ Services · ${services.length}`,
