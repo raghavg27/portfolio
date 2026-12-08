@@ -1186,7 +1186,7 @@ export const roles = [
   {
     co: "Shway",
     line: "I built the social events app **from zero** and shipped it to the **App Store and Google Play**, where real people use it to meet up.",
-    role: "Software Engineer — Quality Assurance",
+    role: "Founding Software Engineer",
     dates: "Jun 2023 — Sep 2025",
     loc: "Remote",
     bullets: [
