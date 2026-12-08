@@ -1,8 +1,8 @@
-import { systems, systemDesigns } from "@/data/content";
+import { systems, mainSystem, otherSystems } from "@/data/content";
 import Lines from "@/components/Lines";
+import withBold from "@/components/withBold";
 
-// The system-design showcase. Native <details> keeps it a server component:
-// the first system is open, the rest expand on click with no JavaScript.
+// The system-design showcase: one main system in detail, then the others.
 export default function Systems() {
   return (
     <section id="systems" className="systems">
@@ -10,45 +10,73 @@ export default function Systems() {
         <div className="sechead reveal">
           <span className="folio">{systems.folio}</span>
           <h2>
-            How the pieces <em>fit</em>.
+            Systems I have built and <em>kept running</em>.
           </h2>
         </div>
 
         <p className="intro reveal"><Lines text={systems.intro} /></p>
 
-        <div className="systems-list reveal">
-          {systemDesigns.map((s, i) => (
-            <details className="system" key={s.slug} open={i === 0}>
-              <summary>
-                <span className="ix">{String(i + 1).padStart(2, "0")}</span>
-                <span className="nm">{s.name}</span>
-                <span className="tg">{s.tag}</span>
-                <span className="tog" aria-hidden="true" />
-              </summary>
+        <div className="mainsys reveal">
+          <div className="mainsys-head">
+            <h3>{mainSystem.name}</h3>
+            <span>{mainSystem.status}</span>
+          </div>
 
-              <div className="system-body">
-                <ul className="concerns">
-                  {s.concerns.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-
-                <figure className="diagram">
-                  <pre>{s.diagram}</pre>
-                </figure>
-
-                <ol className="system-decisions">
-                  {s.decisions.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ol>
-
-                <a className="now-link" href={`/work/${s.slug}`}>
-                  The full case study <span className="arw">→</span>
-                </a>
+          <dl className="sys-stats">
+            {mainSystem.stats.map(([n, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{n}</dd>
               </div>
-            </details>
-          ))}
+            ))}
+          </dl>
+
+          <ol className="sys-flow">
+            {mainSystem.flow.map(([part, detail]) => (
+              <li key={part}>
+                <b>{part}</b>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ol>
+
+          <p className="sys-label">Outside services</p>
+          <ul className="sys-outside">
+            {mainSystem.outside.map(([part, detail]) => (
+              <li key={part}>
+                <b>{part}</b>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+
+          <dl className="sys-decisions">
+            {mainSystem.decisions.map(([topic, text]) => (
+              <div key={topic}>
+                <dt>{topic}</dt>
+                <dd>{withBold(text)}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <a className="now-link" href={`/work/${mainSystem.slug}`}>
+            The full case study <span className="arw">→</span>
+          </a>
+        </div>
+
+        <div className="sys-others reveal">
+          <p className="sys-label">Also designed</p>
+          <ul>
+            {otherSystems.map((o) => (
+              <li key={o.slug}>
+                <a href={`/work/${o.slug}`}>
+                  <b>{o.name}</b>
+                  <span>{o.line}</span>
+                  <span className="arw" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
