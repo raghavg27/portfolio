@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { building, hobbies, ventures } from "@/data/content";
+import withBold from "@/components/withBold";
 
 export default function Building() {
   return (
@@ -23,7 +24,11 @@ export default function Building() {
                 <a href={`/work/${v.slug}`}>{v.name}</a>
               </h3>
               <div className="tag">{v.tag}</div>
-              <p>{v.desc}</p>
+              <div className="desc">
+                {v.desc.map((line) => (
+                  <p key={line}>{withBold(line)}</p>
+                ))}
+              </div>
               <dl>
                 {v.meta.map(([k, val]) => (
                   <Fragment key={k}>
@@ -87,7 +92,11 @@ export default function Building() {
             {hobbies.map((h) => (
               <li key={h.name}>
                 <h3>{h.name}</h3>
-                <p>{h.line}</p>
+                <div className="hobby-desc">
+                  {h.line.map((line) => (
+                    <p key={line}>{withBold(line)}</p>
+                  ))}
+                </div>
                 <div className="hobby-links">
                   <a href={h.live} target="_blank" rel="noopener noreferrer">
                     Visit site <span className="arw">↗</span>

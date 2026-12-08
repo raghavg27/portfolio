@@ -282,8 +282,13 @@ export const caseStudies = [
     name: "Shway App",
     tag: "Social plans app for iOS and Android",
     status: "Live · App Store and Google Play",
-    card:
-      "Shway turns “we should do something this weekend” into a plan with people in it. Someone posts a plan, others swipe and ask to join, the host decides who comes, and a group chat opens. I built it from zero as founding engineer, headed the small team that built it with me, and took it to launch. It has 7,000+ registered users.",
+    card: [
+      "An app that turns “we should do something” into a real plan with people in it.",
+      "You post a plan, and others swipe and **ask to join**.",
+      "The host picks who comes, and a **group chat** opens.",
+      "I built it **from zero** as founding engineer, led the small team, and took it to launch.",
+      "It has **7,000+ registered users**.",
+    ],
     meta: [
       ["Role", "Founding Software Engineer"],
       ["Users", "7,000+ registered"],
@@ -375,8 +380,14 @@ export const caseStudies = [
     name: "Wishcode",
     tag: "A public list of app wishes",
     status: "Live · open source",
-    card:
-      "People post the app that they want in one sentence, with no account. Others add a me-too, developers claim the wish and post a live link, and the people who asked decide if it works. Next.js on Supabase, with duplicate suggestions that match meaning and not only words.",
+    card: [
+      "A public list where people ask for the app that they wish existed.",
+      "You post your wish in one sentence, with **no account**.",
+      "Others add a **me-too**.",
+      "A developer claims the wish and posts a live link.",
+      "The people who asked **decide if it works**.",
+      "It also suggests similar wishes by **meaning**, not only by matching words.",
+    ],
     meta: [
       ["Stack", "Next.js · Supabase · pgvector"],
       ["Accounts", "None to make a wish"],
@@ -465,8 +476,13 @@ Postgres functions  (only the server can run them)
     name: "Squared Up",
     tag: "UPI-native expense splitting",
     status: "Shipped · open source",
-    card:
-      "An India-first Splitwise alternative: split the bill, settle in one UPI tap. Django/DRF over PostgreSQL with a framework-free money core held in integer paise, plus an installable React PWA. The correctness layer is proved against spec vectors and Hypothesis property tests before it ever touches a database.",
+    card: [
+      "A Splitwise alternative made for India.",
+      "Split the bill, then settle in **one UPI tap**.",
+      "It installs on your phone straight from the browser.",
+      "Money is stored in **whole paise**, so there are no rounding errors.",
+      "The money rules are **tested** before they touch a database.",
+    ],
     meta: [
       ["Stack", "Django · DRF · PostgreSQL · React PWA"],
       ["Money", "Integer paise · no floats"],
@@ -572,8 +588,13 @@ backend/domain/    pure Python — zero Django imports
     name: "GitIssue",
     tag: "Spoken bug reports to GitHub issues",
     status: "Live · open source",
-    card:
-      "Say what went wrong and GitIssue writes the GitHub issue. It follows the issue template of the repository, checks its list of screen names against the code and looks for duplicates first. Nothing goes to GitHub until you tap Post.",
+    card: [
+      "Say what went wrong, and it writes the GitHub issue for you.",
+      "It follows the **issue template** of your project.",
+      "It checks its list of screen names against the code.",
+      "It looks for **duplicates** first.",
+      "Nothing goes to GitHub until you **tap Post**.",
+    ],
     meta: [
       ["Stack", "Next.js · Supabase · Groq · Gemini"],
       ["Posting", "Only after you approve"],
@@ -660,8 +681,13 @@ Preview             edit, or ask for a change
     name: "Steno",
     tag: "Writing standard for AI prose",
     status: "Shipped · on sale",
-    card:
-      "A writing standard that makes AI-generated prose read as though a person wrote it — used as a checklist while drafting, or as an editing pass over text that already sounds machine-written. Rules are tiered so structure and stance get fixed before cosmetic tells. Product, copy, brand and front end built end to end by one person.",
+    card: [
+      "A writing guide that helps AI text read like a person wrote it.",
+      "Use it as a **checklist** while you write.",
+      "Or use it to **edit** text that already sounds like a machine.",
+      "It fixes the **big problems first**, then the small giveaways.",
+      "I built the product, copy, brand and website **on my own**.",
+    ],
     meta: [
       ["Ships as", "Claude skill · portable prompt"],
       ["Model", "One-time purchase"],
@@ -726,8 +752,12 @@ Preview             edit, or ask for a change
     name: "Equity Crew",
     tag: "Multi-agent equity research",
     status: "Shipped · open source",
-    card:
-      "Five CrewAI agents research a listed stock the way a desk would: fundamentals across eight yfinance endpoints, neural news search, technical indicators written from scratch in pandas, and a dynamically chosen peer set — fused into a BUY/HOLD/SELL call with a confidence score and a generated PDF report.",
+    card: [
+      "A team of AI agents that researches a stock for you.",
+      "**Five agents** study the company numbers, the news, price trends and similar companies.",
+      "You get a **BUY, HOLD or SELL** call with a confidence score.",
+      "You also get a **PDF report**.",
+    ],
     meta: [
       ["Stack", "Python · CrewAI · OpenRouter · EXA"],
       ["Agents", "6 defined · 4 run in parallel"],
@@ -838,8 +868,12 @@ Preview             edit, or ask for a change
     name: "Git Guide",
     tag: "Agentic RAG over GitLab docs",
     status: "Shipped · open source",
-    card:
-      "A multi-agent RAG assistant that answers GitLab questions straight from the official documentation — grounded, cited, and thrown away when the retrieved chunks are not good enough to support an answer. CrewAI agents, local ChromaDB retrieval, async smart routing, Streamlit UI, and it runs entirely on free tiers.",
+    card: [
+      "A chat assistant that answers questions about GitLab.",
+      "Every answer comes from the **official GitLab documents** and shows its sources.",
+      "If the documents do not support an answer, it **throws the answer away**.",
+      "It costs **nothing to run**.",
+    ],
     meta: [
       ["Stack", "Python · CrewAI · ChromaDB · Streamlit"],
       ["Embeddings", "BAAI/bge-small · local CPU"],
@@ -1045,13 +1079,20 @@ export const ventures = caseStudies.map((c) => ({
 export const hobbies = [
   {
     name: "Song Hop",
-    line: "Paste a song or album link and get the same music on Spotify, Apple Music and YouTube Music.",
+    line: [
+      "Paste a **song or album link**.",
+      "Get the same music on Spotify, Apple Music and YouTube Music.",
+    ],
     live: "https://song-stream-eta.vercel.app",
     repo: "https://github.com/raghavg27/song-stream",
   },
   {
     name: "Hisaab",
-    line: "A tracker for teen patti nights that records who owes what. It moves no money.",
+    line: [
+      "A score book for **teen patti nights**.",
+      "It records who owes what.",
+      "It **moves no money**.",
+    ],
     live: "https://hisaab-liart-kappa.vercel.app",
     repo: "https://github.com/raghavg27/hisaab",
   },

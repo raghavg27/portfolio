@@ -21,7 +21,7 @@ export function GET() {
     "",
     "## Case studies",
     "",
-    ...allStudies.map((c) => `- [${c.name}](${site.url}/work/${c.slug}): ${c.card}`),
+    ...allStudies.map((c) => `- [${c.name}](${site.url}/work/${c.slug}): ${[c.card].flat().join(" ").replaceAll("**", "")}`),
     "",
     "## Contact",
     "",
