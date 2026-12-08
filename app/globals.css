@@ -58,7 +58,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid v
 @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- masthead ---------- */
-.masthead{border-bottom:2px solid var(--ink);position:relative;z-index:100;
+.masthead{position:relative;z-index:100;
   background:var(--paper)}
 .masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
   padding-top:14px;padding-bottom:12px;flex-wrap:wrap}
