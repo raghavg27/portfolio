@@ -36,6 +36,26 @@ export default function Building() {
                 <a className="repo cs-link" href={`/work/${v.slug}`}>
                   Read the case study <span className="arw">→</span>
                 </a>
+                {v.appStore ? (
+                  <a
+                    className="repo"
+                    href={v.appStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    App Store <span className="arw">↗</span>
+                  </a>
+                ) : null}
+                {v.playStore ? (
+                  <a
+                    className="repo"
+                    href={v.playStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google Play <span className="arw">↗</span>
+                  </a>
+                ) : null}
                 {v.live ? (
                   <a
                     className="repo"

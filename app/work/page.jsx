@@ -9,7 +9,7 @@ import PageBar from "@/components/PageBar";
 export const metadata = {
   title: "Case studies — Raghav Gupta",
   description:
-    "How five systems were built and proved: AI agent evaluation environments, a UPI-native payments core tested with Hypothesis, multi-agent equity research, agentic RAG over GitLab docs, and a writing standard for AI prose.",
+    "How six systems were built and proved: AI agent evaluation environments, the Shway social plans app, a UPI-native payments core tested with Hypothesis, multi-agent equity research, agentic RAG over GitLab docs, and a writing standard for AI prose.",
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",

@@ -266,7 +266,7 @@ export const method = {
 //   slug     URL segment. Also the React key.
 //   card     the ~70-word blurb used by the Building grid.
 //   meta     [key, value] pairs, rendered into a <dl> on the card and the page.
-//   links    { live, repo } — null, not "", when a link does not exist.
+//   links    { live, repo, appStore?, playStore? } — null, not "", when a link does not exist.
 //   lede     the standfirst under the case-study headline.
 //   problem  array of paragraphs.
 //   approach { p: [paragraphs], diagram: string } — diagram renders in <pre>.
@@ -279,102 +279,95 @@ export const method = {
 export const caseStudies = [
   {
     slug: "shway",
-    name: "Shway",
-    tag: "Landing page for a social-plans app",
-    status: "Live · letshway.com",
+    name: "Shway App",
+    tag: "Social plans app for iOS and Android",
+    status: "Live · App Store and Google Play",
     card:
-      "The marketing site for Shway, “Tinder for your plans”. The hero is a swipe deck you can actually drag, flick and match with, followed by scroll-driven storytelling and an autoplay gallery that pauses when you look at it. GSAP with ScrollTrigger, Draggable and SplitText over Lenis smooth scroll, in hand-written HTML, CSS and JavaScript with no build step.",
+      "Shway turns “we should do something this weekend” into a plan with people in it. Someone posts a plan, others swipe and ask to join, the host decides who comes, and a group chat opens. I built it from zero as founding engineer, headed the small team that built it with me, and took it to launch. It has 7,000+ registered users.",
     meta: [
-      ["Stack", "HTML · CSS · vanilla JS · GSAP"],
-      ["Motion", "ScrollTrigger · Draggable · SplitText · Lenis"],
-      ["Hosted", "Vercel"],
+      ["Role", "Founding Software Engineer"],
+      ["Users", "7,000+ registered"],
+      ["Mobile", "React Native · TypeScript"],
+      ["Backend", "Django · PostgreSQL · Redis"],
     ],
-    links: { live: "https://www.letshway.com", repo: null },
+    links: {
+      live: null,
+      repo: null,
+      appStore: "https://apps.apple.com/app/shway/id6499040068",
+      playStore: "https://play.google.com/store/apps/details?id=com.shway.Shway",
+    },
     lede:
-      "A landing page that makes the pitch by letting you do it. Shway is “Tinder for your plans”, so the hero is a deck of plan cards you can drag, flick and match with — the product's core gesture, playable before the download.",
+      "Shway turns “we should do something this weekend” into a plan with people in it. I built it from the first commit with a small team that I headed, and took it to launch on iOS and Android.",
     problem: [
-      "An app-store landing page has one job, getting the download, and one problem: the product lives on a phone, and a visitor on a laptop has never touched it. Screenshots describe the swipe; they do not let you feel it.",
-      "The rebuild also had to be a drop-in replacement for the page before it: the same contact endpoint and fields, the same `/event-details/` share links that open the app, analytics on the store buttons — while getting faster, more accessible and properly marked up for search.",
+      "I started from nothing: no codebase, no schema and no release process. I headed the engineers who built the app with me, decided how the system would fit together, supervised the work and wrote a large share of it myself. At launch the last mile was mine: reliability, performance, sign-in, analytics, store releases and production fixes.",
+      "Leading and building at once meant two jobs. One was to keep several people moving on one product without breaking the work of each other. The other was to be the person who answers when production does something strange.",
     ],
     approach: {
       p: [
-        "No framework and no build step: one HTML document, one stylesheet, one `main.js`, and GSAP's plugins loaded as vendor scripts. Every effect is progressive enhancement — each init function checks for GSAP and for `prefers-reduced-motion` first, so the page is complete and usable before, or without, any animation.",
-        "Lenis handles smooth scrolling and is driven from GSAP's own ticker, with `ScrollTrigger.update` on every Lenis scroll event — one clock for both, so scroll-linked animation never drifts against the scroll position.",
+        "People sign in with a phone number, Google or Apple, then post plans with a venue, a time and a limit on places. Others find them in a swipe feed and ask to join. The host approves, a group chat opens, and a feedback and reputation loop follows the plan. A Pro subscription and one-off purchases earn the revenue. In total this is about 50 screens, about 150 API routes and more than 35 data models.",
+        "The app is a React Native client and a Django monolith, in two repositories. I chose a monolith on purpose. A small team needs one thing to deploy, one database to reason about and clear ownership inside the code. Seven Django apps give the boundaries. One ASGI process serves both HTTP and WebSockets, so real-time chat did not need a second service.",
       ],
-      diagram: `index.html · site.css · main.js       no build step
-      │
-      │  vendor: gsap · ScrollTrigger · Draggable · SplitText
-      │          lenis · canvas-confetti
-      ▼
-main.js — one IIFE, one init per section
-  guard:  hasGsap?   prefers-reduced-motion?
-      │
-      ├─ initDeck      Draggable swipe deck · velocity flick
-      │                JOIN / NOPE stamps · "You Matched!" reveal
-      ├─ introHero     SplitText word reveal after fonts.ready
-      ├─ initHow       IntersectionObserver drives the phone screen
-      ├─ initGallery   autoplay belt with named pause "holds"
-      ├─ initStats     ScrollTrigger count-up, once
-      ├─ initStories   CSS animationend is the autoplay timer
-      ├─ initNavSpy    scroll-spy + sliding nav indicator
-      ├─ initVideo     Vimeo iframe loads only while open
-      └─ initContact   validate, then POST to the existing backend
-      │
-      ▼
-Lenis smooth scroll ── driven by gsap.ticker ── ScrollTrigger.update
-
-/event-details/:slug ──► shway:// deep link ──► store fallback after 2s`,
+      diagram: ` React Native app (iOS, Android)
+   screens → Redux slices / context → typed API modules
+      │ REST            │ WebSocket          │ signed upload
+      ▼                 ▼                    ▼
+ ┌─────────────── Heroku ────────────────┐   Cloudinary
+ │ gunicorn + Uvicorn workers (ASGI)     │
+ │  Django + DRF        Channels         │
+ │  user · event · chats · home ·        │──► WhatsApp Cloud API
+ │  notifications · interests · queries  │──► Firebase Cloud Messaging
+ │                                       │◄── RevenueCat webhook
+ │  release phase: migrations            │
+ │  scheduler: reminders, refunds        │
+ └──────┬──────────────────────┬─────────┘
+        ▼                      ▼
+    PostgreSQL            Redis (chat fan-out)`,
     },
     decisions: [
       {
         n: "01",
-        h: "The hero is the product's gesture, not a picture of it.",
-        p: "The deck is six plan cards on GSAP `Draggable`. Release velocity is smoothed on every drag frame (`0.8 × current + 0.2 × previous`), so a short, fast flick decides a card just as a long drag past 110px does. Drag right and a JOIN stamp fades in, left and NOPE does; a miss snaps back on an elastic ease. A match opens a “You Matched!” card through a `clip-path` circle reveal with confetti — and fires an analytics event, so the toy is also measured.",
+        h: "Only a rejected session logs you out.",
+        p: "A failed profile load used to sign people out, whatever the cause. A restarting server would have pushed everyone who opened the app back to login. Now only a 401 does. Anything else keeps the session, says what happened, and retries on a backoff, on return to the app and on reconnect.",
       },
       {
         n: "02",
-        h: "Motion is an enhancement, never a dependency.",
-        p: "Every animated init checks `hasGsap` and `prefers-reduced-motion` before doing anything. With reduced motion the deck still works — buttons and arrow keys decide cards instantly — the gallery becomes a plain snap carousel with no autoplay, the testimonials stop rotating, and the typed text appears whole. Nothing is hidden behind an animation that might not run.",
+        h: "Stop asking so often.",
+        p: "The app polled three endpoints every 15 seconds to decide which tabs needed a red dot, and those polls were about 95% of all requests. I replaced them with one endpoint, called when something has probably changed: a push arrives, a tab gains focus or the app returns. A 90-second backstop covers the rest. An idle open app now sends about 94% fewer requests, with no new WebSocket infrastructure.",
       },
       {
         n: "03",
-        h: "Autoplay that knows when to stop.",
-        p: "The gallery belt scrolls itself and pauses for named reasons — hover, touch, keyboard focus, mouse drag, an arrow nudge, the tab being hidden, the belt being off-screen. Each reason is held and released independently, so one ending never restarts the belt while another still applies. Keyboard focus only counts when it is `:focus-visible`, because a tap also focuses the track and would otherwise freeze it.",
+        h: "Count queries, then prove the output did not change.",
+        p: "I removed N+1 queries from the feed, the join request list, interests and the city page. On a copy of production data I compared old and new responses byte for byte, across 1,524 events for the join request list. A faster endpoint that returns something slightly different breaks apps that I cannot update.",
       },
       {
         n: "04",
-        h: "One clock for scroll and animation.",
-        p: "Lenis is advanced from `gsap.ticker` with lag smoothing off, and every Lenis scroll event calls `ScrollTrigger.update`. Two independent animation loops would let scroll-triggered motion run a frame behind the scroll; one shared ticker keeps them in step. The video modal stops Lenis while it is open and restarts it on close.",
+        h: "Fix the photo before blaming the server.",
+        p: "Uploads were slow. Measurement showed that the image service took one to three seconds and the rest was a 3 to 10 MB camera original on a mobile network. The app now resizes to 1440px and shows progress. I also moved uploads direct to Cloudinary. My numbers said that this would not make them faster. I did it to keep photo traffic off a small web server.",
       },
       {
         n: "05",
-        h: "A redesign that breaks nothing it replaced.",
-        p: "The contact form posts the same fields to the same backend endpoint as before, and `/event-details/<slug>` share links still try the `shway://` deep link first, falling back to the App Store or Play Store after two seconds. A redesign that quietly breaks inbound links and lead capture is a regression, however good it looks.",
+        h: "Login over WhatsApp.",
+        p: "SMS codes were expensive, so I moved phone login to the WhatsApp Cloud API and took on what the hosted provider used to do: expiry, attempt limits, per-IP limits, a daily cost cap, and a failed resend that does not cancel the code already delivered. People without WhatsApp are pointed to Google or Apple.",
       },
       {
         n: "06",
-        h: "Heavy assets load on demand.",
-        p: "The Vimeo iframe has no `src` until the modal opens and is blanked again on close. Gallery and section images are lazy-loaded; only the first deck card's image is preloaded, because it is the largest thing above the fold.",
+        h: "One phone number, one account.",
+        p: "Real people have two Google accounts and one number. Linking never overwrites a number or takes it from another account. It returns a conflict. A person matched to an existing account sees a masked email, so they know which account to prove. This came from watching someone in analytics fail the same step again and again.",
       },
     ],
     proof: {
-      p: "The page is live, and everything here can be checked in its source.",
+      p: "These are measured results. Changes in the app reach a person when they update it.",
       bullets: [
-        "**Structured data** — a JSON-LD graph with `Organization`, `WebSite`, `MobileApplication` and an eight-question `FAQPage` that matches the eight FAQ entries on the page.",
-        "**Crawl surface** — `robots.txt`, `sitemap.xml`, a canonical URL and full Open Graph tags.",
-        "**Accessible interaction** — the deck is a labelled, focusable region that answers to arrow keys; only the top card is exposed to assistive tech; a polite live region announces skips and matches; Escape closes the match dialog.",
-        "**Form validation without a library** — required fields are checked on submit and marked `aria-invalid`, focus moves to the first problem, and the status line says what to fix.",
-        "**Deployed on Vercel** behind HSTS.",
+        "**Join requests screen:** database queries went from 2,012 to 143, and time to list from 3.2s to about 0.55s (135 requests, simulator).",
+        "**City page group list:** from 1,394ms to 63ms on a copy of production data, and the response from 61 KB to 3 KB.",
+        "**Idle badge traffic:** from 12 requests a minute for each open app to under 1.",
+        "**API response time:** 44ms median and 71ms at the 95th percentile (October 2026).",
+        "**Tests:** about 400 backend tests, Jest suites on the app, and scripted Maestro flows on a real Android phone and an iOS simulator.",
+        "**Watching production:** Sentry on the app and the API, and PostHog events across sign-up, plans, chat and purchases.",
       ],
     },
     scope: null,
-    shot: {
-      src: "/work/shway-site.png",
-      w: 1600,
-      h: 866,
-      alt: "The Shway landing page hero: the headline “Done going solo?”, App Store and Google Play badges, and a draggable plan card for morning tennis in Cubbon Park, Bengaluru, with skip and like buttons beneath it.",
-      cap: "The live hero. The card is the top of a six-card deck — drag it, flick it, or use the buttons and arrow keys.",
-    },
+    shot: null,
   },
 
   {
@@ -866,6 +859,8 @@ export const ventures = caseStudies.map((c) => ({
   meta: c.meta,
   live: c.links.live,
   repo: c.links.repo,
+  appStore: c.links.appStore,
+  playStore: c.links.playStore,
 }));
 
 // -----------------------------------------------------------------------------

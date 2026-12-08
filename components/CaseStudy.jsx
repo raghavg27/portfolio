@@ -6,7 +6,7 @@ import richText from "@/components/richText";
 // omits those elements rather than rendering an empty shell.
 export default function CaseStudy({ study, index, total, prev, next }) {
   const { links = {} } = study;
-  const hasLinks = Boolean(links.live || links.repo);
+  const hasLinks = Boolean(links.live || links.repo || links.appStore || links.playStore);
 
   return (
     <article className="study">
@@ -33,6 +33,28 @@ export default function CaseStudy({ study, index, total, prev, next }) {
 
         {hasLinks ? (
           <div className="study-links">
+            {links.appStore ? (
+              <a
+                className="btn btn-primary"
+                href={links.appStore}
+                data-arw="↗"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                App Store <span className="arw">↗</span>
+              </a>
+            ) : null}
+            {links.playStore ? (
+              <a
+                className="btn btn-secondary"
+                href={links.playStore}
+                data-arw="↗"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Play <span className="arw">↗</span>
+              </a>
+            ) : null}
             {links.live ? (
               <a
                 className="btn btn-primary"
