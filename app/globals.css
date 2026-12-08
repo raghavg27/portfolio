@@ -177,7 +177,10 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
 .venture h3 a{transition:color .25s var(--ease)}
 .venture:hover h3 a{color:var(--accent)}
 .venture .tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
-.venture p{margin:0 0 1.4rem;color:var(--ink-soft);font-size:1rem;flex:1}
+.venture .desc{flex:1;margin-bottom:1.4rem}
+.venture .desc p{margin:0 0 .45rem;color:var(--ink-soft);font-size:1rem}
+.venture .desc p:first-child{font-style:italic;font-size:1.1rem;color:var(--ink);margin-bottom:.8rem}
+.venture .desc b,.hobbies b{font-weight:600;color:var(--ink)}
 .venture dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:0;padding-top:1rem;
   border-top:1px solid var(--rule-soft);font-size:.85rem}
 .venture dt{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);align-self:center}
@@ -194,7 +197,8 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
 .hobbies ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 2rem}
 .hobbies li{border-top:1px solid var(--rule-soft);padding-top:1rem}
 .hobbies h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 .25rem}
-.hobbies p{margin:0 0 .7rem;color:var(--ink-soft);font-size:.95rem}
+.hobbies p{margin:0 0 .25rem;color:var(--ink-soft);font-size:.95rem}
+.hobby-desc{margin-bottom:.7rem}
 .hobby-links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em}
 .hobby-links a{color:var(--accent)}
 .ventures-foot{margin-top:1.7rem;text-align:right;font-family:var(--mono);font-size:.7rem;
