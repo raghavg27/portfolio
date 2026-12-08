@@ -78,7 +78,7 @@ nav.main a:hover{color:var(--accent)}
 nav.main a:hover::after{transform:scaleX(1)}
 
 /* ---------- hero ---------- */
-.hero{padding-block:clamp(48px,7vw,96px);border-bottom:1px solid var(--rule)}
+.hero{padding-block:clamp(20px,2.8vw,40px) clamp(48px,7vw,96px);border-bottom:1px solid var(--rule)}
 .hero .kicker{display:flex;gap:1.2em;flex-wrap:wrap;margin-bottom:1.7rem}
 .hero h1{font-family:var(--display);font-weight:340;
   font-size:clamp(2.5rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.015em;
