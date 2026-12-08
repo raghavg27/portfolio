@@ -648,3 +648,5 @@ code.ic{font-family:var(--mono);font-size:.82em;
 .workrow .body p .ln:first-child,.intro .ln:first-child{font-style:italic;color:var(--ink)}
 .hero .lede b,.intro b,.service p b,.law p b,.now-lede b,.now-anatomy b,.role p b,.claude-grid b,.skills-note b,
 .study b,.workrow b,.study-lede b{font-weight:600;color:var(--ink)}
+/* this section has an ink background, so ink bold text would not show */
+.claude-grid b{color:var(--paper)}
