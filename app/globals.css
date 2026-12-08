@@ -189,6 +189,14 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
 .venture .repo:hover .arw{transform:translate(3px,-3px)}
 .venture .repo.cs-link{font-weight:700;flex-basis:100%}
 .venture .repo.cs-link:hover .arw{transform:translateX(4px)}
+.hobbies{margin-top:2.4rem}
+.hobbies .folio{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hobbies ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 2rem}
+.hobbies li{border-top:1px solid var(--rule-soft);padding-top:1rem}
+.hobbies h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 .25rem}
+.hobbies p{margin:0 0 .7rem;color:var(--ink-soft);font-size:.95rem}
+.hobby-links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em}
+.hobby-links a{color:var(--accent)}
 .ventures-foot{margin-top:1.7rem;text-align:right;font-family:var(--mono);font-size:.7rem;
   letter-spacing:.16em;text-transform:uppercase}
 .ventures-foot a{color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:3px}
@@ -218,10 +226,8 @@ section{padding-block:clamp(54px,7vw,98px);border-bottom:1px solid var(--rule)}
 .service-links{display:flex;flex-direction:column;gap:.6rem;font-family:var(--mono);font-size:.64rem;
   letter-spacing:.04em}
 .service-links a{color:var(--accent)}
-.service-links .ask{font-weight:700}
 .service-links .arw{display:inline-block;transition:transform .3s var(--ease)}
 .service-links .proof-link:hover .arw{transform:translateX(4px)}
-.service-links .ask:hover .arw{transform:translate(3px,-3px)}
 
 /* ---------- systems ---------- */
 .systems-list{border-top:1.5px solid var(--ink)}
@@ -563,6 +569,7 @@ code.ic{font-family:var(--mono);font-size:.82em;
   .law{border-left:0;border-top:1px solid var(--rule-soft);padding:1.6rem 0}
   .law:first-child{border-top:0}
   .ventures-grid{grid-template-columns:1fr}
+  .hobbies ul{grid-template-columns:1fr}
   .record{grid-template-columns:repeat(2,1fr)}
   .role:nth-child(odd){border-left:0;padding-left:0}
   .role:nth-child(n+3){border-top:1px solid var(--rule)}

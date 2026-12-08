@@ -73,20 +73,20 @@ export const hero = {
     "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
   figures: [
     { n: "5 yrs", lines: ["Building, shipping products"] },
-    { n: "6", lines: ["Products shipped solo", "from spec to working software"] },
-    { n: "1", lines: ["Goal", "Ship trust: secure, private, and honest products"] },
+    { n: "7 Products", lines: ["Shipped", "from spec to working software"] },
+    { n: "1 Goal", lines: ["Ship trust: secure, private, and honest products"] },
   ],
   // The link rows under the figures. `external` opens in a new tab.
   rows: [
     {
       title: "Live",
       links: [
-        { label: "Shway", href: "/work/shway" },
+        { label: "Shway App", href: "/work/shway" },
         { label: "Wishcode", href: "https://wishcode-ai.vercel.app", external: true },
-        { label: "Steno", href: "/work/steno" },
         { label: "GitIssue", href: "https://report-git-issue.vercel.app", external: true },
-        { label: "Git Guide", href: "/work/git-guide" },
+        { label: "Steno", href: "/work/steno" },
         { label: "Equity Crew", href: "/work/equity-crew" },
+        { label: "Git Guide", href: "/work/git-guide" },
       ],
     },
     {
@@ -120,118 +120,106 @@ export const now = {
 // work that already exists on this site; a service with nothing to point at
 // gets `proof: null` rather than an invented example. `turnaround` is optional
 // and rendered only when present — only put a number here you can stand behind.
-// `href` (a prefilled email) is added below from the service name.
 // -----------------------------------------------------------------------------
-const serviceList = [
+export const services = [
   {
     slug: "websites",
-    name: "Website design & build",
-    line: "Editorial, fast, hand-tuned sites — designed, written and built by the same person, so nothing gets lost between the mockup and the code.",
+    name: "Website design and development",
+    line: "A fast, custom website for your business, designed and built by one person, so what you approve is what goes live.",
     deliverables: [
-      "Design and front end in Next.js / React",
-      "Motion with GSAP, Framer Motion or three.js",
-      "Structured data, sitemap and social cards",
-      "Deployed on Vercel",
+      "Custom design in Next.js and React",
+      "Smooth animation that holds attention",
+      "Set up for Google and social sharing",
     ],
-    proof: { label: "Shway — GSAP landing page", href: "/work/shway" },
-    turnaround: "1–3 weeks",
+    proof: { label: "Shway Website Landing Page", href: "https://www.letshway.com", external: true },
+    turnaround: "1–2 weeks",
   },
   {
     slug: "apps",
-    name: "Software & apps from scratch",
-    line: "Spec to working product: backend, database, frontend and the tests that keep it honest — one engineer owning the whole stack.",
+    name: "Web app development",
+    line: "Your complete product, from first idea to launch: the screens, the server, the database and the testing.",
     deliverables: [
-      "Django / DRF or Node.js APIs",
-      "PostgreSQL, Supabase, Redis",
-      "React / Next.js web apps and installable PWAs",
-      "Dockerised, with the test suite in CI",
+      "React and Next.js front end",
+      "Django or Node.js back end",
+      "PostgreSQL database, ready to deploy",
     ],
-    proof: { label: "Squared Up — payments app", href: "/work/squared-up" },
-    turnaround: "4–8 weeks to a first release",
+    proof: { label: "Squared Up: payments app", href: "/work/squared-up" },
+    turnaround: "3–5 weeks for a first release",
   },
   {
     slug: "automation",
-    name: "AI automation workflows",
-    line: "Multi-step work an LLM can do reliably — research, triage, reporting — built as agents with schemas, guardrails and retries, so the output is something you can check.",
+    name: "AI automation",
+    line: "I automate slow, repeated work such as research and reporting with AI agents, and check their results so you can rely on them.",
     deliverables: [
-      "Multi-agent pipelines",
-      "Validated, structured output — not free text",
-      "Retries and failures a person can read",
-      "Generated reports — PDF, markdown",
+      "Custom AI agents for your process",
+      "Automatic checks and retries",
+      "Finished reports, ready to use",
     ],
-    proof: { label: "Equity Crew — research agents", href: "/work/equity-crew" },
-    turnaround: "1–3 weeks",
+    proof: { label: "Equity Crew: research agents", href: "/work/equity-crew" },
+    turnaround: "1–2 weeks",
   },
   {
     slug: "rag",
-    name: "RAG pipelines",
-    line: "Assistants that answer from your own documents, cite their sources, and refuse when retrieval is too weak to support an answer.",
+    name: "AI chatbot for your documents (RAG)",
+    line: "A chatbot that answers questions from your own documents, shows where each answer came from, and does not guess.",
     deliverables: [
-      "Ingestion, chunking and embeddings",
-      "Vector store setup and retrieval tuning",
-      "Citations on every answer, relevance floors",
-      "Latency work: routing, parallel pre-processing",
+      "Set up to search your content",
+      "Source shown with every answer",
+      "Fast replies",
     ],
-    proof: { label: "Git Guide — docs assistant", href: "/work/git-guide" },
-    turnaround: "2–4 weeks",
+    proof: { label: "Git Guide: documentation assistant", href: "/work/git-guide" },
+    turnaround: "1–2 weeks",
   },
   {
     slug: "aeo",
-    name: "AEO — answer-engine optimisation",
-    line: "Make your site legible to ChatGPT, Claude, Perplexity and AI search answers: structured data, crawl rules that admit assistant bots, and pages written to be quoted.",
+    name: "AI search optimisation (AEO)",
+    line: "Get your site ready to be found and quoted by ChatGPT, Claude, Perplexity and AI search.",
     deliverables: [
-      "Schema.org structured data",
-      "robots, sitemap and llms.txt",
-      "Long-form pages written to be cited",
+      "Structured data",
+      "Access for AI crawlers",
+      "Content written to be quoted",
     ],
-    proof: { label: "Steno — structured data & crawl rules", href: "/work/steno" },
-    turnaround: "1–2 weeks",
+    proof: { label: "Steno: structured data and crawler rules", href: "/work/steno" },
+    turnaround: "3–5 days",
   },
   {
     slug: "security",
     name: "Application security audit",
-    line: "An application security review from someone who has spent five years breaking software before users could.",
+    line: "I test your app the way an attacker would, then give you a clear list of what to fix first.",
     deliverables: [
-      "Authorization matrix, tested rather than assumed",
-      "IDOR / enumeration and replay checks",
-      "Security headers and dependency review",
-      "Clear findings ranked by risk, with fixes",
+      "Login and access control checks",
+      "Tests for data leaks between users",
+      "Findings ranked by risk, with fixes",
     ],
-    proof: { label: "Squared Up — authz matrix", href: "/work/squared-up" },
-    turnaround: "1–3 weeks",
+    proof: { label: "Squared Up: access rule tests", href: "/work/squared-up" },
+    turnaround: "3–7 days",
   },
   {
     slug: "evaluation",
-    name: "AI agent & LLM evaluation",
-    line: "Before your AI feature ships, find out whether it actually works: reproducible eval environments, objective verifiers, and failure modes hunted on purpose.",
+    name: "AI agent and LLM evaluation",
+    line: "Find out how often your AI feature fails, and where, before your customers do.",
     deliverables: [
-      "Dockerised, deterministic eval tasks",
-      "Reference solutions as verifier controls",
-      "Boundary and negative cases aimed at agents",
-      "Pass/fail you can trust — no flakes",
+      "Repeatable test tasks",
+      "Hard and unusual cases",
+      "Clear pass or fail results",
     ],
-    proof: { label: "How I test an agent", href: "/work/ai-agent-evaluation" },
-    turnaround: "2–4 weeks for a first eval suite",
+    proof: { label: "How I test an AI agent", href: "/work/ai-agent-evaluation" },
+    turnaround: "1–2 weeks for a first test set",
   },
   {
     slug: "testing",
     name: "Test automation",
-    line: "Regression suites that run themselves and stay green for the right reasons — web, mobile and API, wired into CI.",
+    line: "Automated tests that catch broken features before every release, so you ship faster with less manual checking.",
     deliverables: [
-      "Playwright (web) and Maestro (mobile)",
-      "PyTest frameworks, Page Object Model",
-      "API and JMeter load testing",
-      "CI integration and flake triage",
+      "Web, mobile and API testing",
+      "Load testing",
+      "Runs automatically on every change",
     ],
-    proof: { label: "Record — 60–70% less manual effort", href: "#record" },
-    turnaround: "2–4 weeks for a first suite in CI",
+    proof: { label: "Record: 60–70% less manual testing", href: "#record" },
+    turnaround: "1–2 weeks for a first set of tests",
   },
 ];
 
-export const services = serviceList.map((s) => ({
-  ...s,
-  href: bookingUrl,
-}));
 
 export const servicesSection = {
   folio: `§ Services · ${services.length}`,
@@ -278,7 +266,7 @@ export const method = {
 //   slug     URL segment. Also the React key.
 //   card     the ~70-word blurb used by the Building grid.
 //   meta     [key, value] pairs, rendered into a <dl> on the card and the page.
-//   links    { live, repo } — null, not "", when a link does not exist.
+//   links    { live, repo, appStore?, playStore? } — null, not "", when a link does not exist.
 //   lede     the standfirst under the case-study headline.
 //   problem  array of paragraphs.
 //   approach { p: [paragraphs], diagram: string } — diagram renders in <pre>.
@@ -291,101 +279,184 @@ export const method = {
 export const caseStudies = [
   {
     slug: "shway",
-    name: "Shway",
-    tag: "Landing page for a social-plans app",
-    status: "Live · letshway.com",
+    name: "Shway App",
+    tag: "Social plans app for iOS and Android",
+    status: "Live · App Store and Google Play",
     card:
-      "The marketing site for Shway, “Tinder for your plans”. The hero is a swipe deck you can actually drag, flick and match with, followed by scroll-driven storytelling and an autoplay gallery that pauses when you look at it. GSAP with ScrollTrigger, Draggable and SplitText over Lenis smooth scroll, in hand-written HTML, CSS and JavaScript with no build step.",
+      "Shway turns “we should do something this weekend” into a plan with people in it. Someone posts a plan, others swipe and ask to join, the host decides who comes, and a group chat opens. I built it from zero as founding engineer, headed the small team that built it with me, and took it to launch. It has 7,000+ registered users.",
     meta: [
-      ["Stack", "HTML · CSS · vanilla JS · GSAP"],
-      ["Motion", "ScrollTrigger · Draggable · SplitText · Lenis"],
-      ["Hosted", "Vercel"],
+      ["Role", "Founding Software Engineer"],
+      ["Users", "7,000+ registered"],
+      ["Mobile", "React Native · TypeScript"],
+      ["Backend", "Django · PostgreSQL · Redis"],
     ],
-    links: { live: "https://www.letshway.com", repo: null },
+    links: {
+      live: null,
+      repo: null,
+      appStore: "https://apps.apple.com/app/shway/id6499040068",
+      playStore: "https://play.google.com/store/apps/details?id=com.shway.Shway",
+    },
     lede:
-      "A landing page that makes the pitch by letting you do it. Shway is “Tinder for your plans”, so the hero is a deck of plan cards you can drag, flick and match with — the product's core gesture, playable before the download.",
+      "Shway turns “we should do something this weekend” into a plan with people in it. I built it from the first commit with a small team that I headed, and took it to launch on iOS and Android.",
     problem: [
-      "An app-store landing page has one job, getting the download, and one problem: the product lives on a phone, and a visitor on a laptop has never touched it. Screenshots describe the swipe; they do not let you feel it.",
-      "The rebuild also had to be a drop-in replacement for the page before it: the same contact endpoint and fields, the same `/event-details/` share links that open the app, analytics on the store buttons — while getting faster, more accessible and properly marked up for search.",
+      "I started from nothing: no codebase, no schema and no release process. I headed the engineers who built the app with me, decided how the system would fit together, supervised the work and wrote a large share of it myself. At launch the last mile was mine: reliability, performance, sign-in, analytics, store releases and production fixes.",
+      "Leading and building at once meant two jobs. One was to keep several people moving on one product without breaking the work of each other. The other was to be the person who answers when production does something strange.",
     ],
     approach: {
       p: [
-        "No framework and no build step: one HTML document, one stylesheet, one `main.js`, and GSAP's plugins loaded as vendor scripts. Every effect is progressive enhancement — each init function checks for GSAP and for `prefers-reduced-motion` first, so the page is complete and usable before, or without, any animation.",
-        "Lenis handles smooth scrolling and is driven from GSAP's own ticker, with `ScrollTrigger.update` on every Lenis scroll event — one clock for both, so scroll-linked animation never drifts against the scroll position.",
+        "People sign in with a phone number, Google or Apple, then post plans with a venue, a time and a limit on places. Others find them in a swipe feed and ask to join. The host approves, a group chat opens, and a feedback and reputation loop follows the plan. A Pro subscription and one-off purchases earn the revenue. In total this is about 50 screens, about 150 API routes and more than 35 data models.",
+        "The app is a React Native client and a Django monolith, in two repositories. I chose a monolith on purpose. A small team needs one thing to deploy, one database to reason about and clear ownership inside the code. Seven Django apps give the boundaries. One ASGI process serves both HTTP and WebSockets, so real-time chat did not need a second service.",
       ],
-      diagram: `index.html · site.css · main.js       no build step
-      │
-      │  vendor: gsap · ScrollTrigger · Draggable · SplitText
-      │          lenis · canvas-confetti
-      ▼
-main.js — one IIFE, one init per section
-  guard:  hasGsap?   prefers-reduced-motion?
-      │
-      ├─ initDeck      Draggable swipe deck · velocity flick
-      │                JOIN / NOPE stamps · "You Matched!" reveal
-      ├─ introHero     SplitText word reveal after fonts.ready
-      ├─ initHow       IntersectionObserver drives the phone screen
-      ├─ initGallery   autoplay belt with named pause "holds"
-      ├─ initStats     ScrollTrigger count-up, once
-      ├─ initStories   CSS animationend is the autoplay timer
-      ├─ initNavSpy    scroll-spy + sliding nav indicator
-      ├─ initVideo     Vimeo iframe loads only while open
-      └─ initContact   validate, then POST to the existing backend
-      │
-      ▼
-Lenis smooth scroll ── driven by gsap.ticker ── ScrollTrigger.update
-
-/event-details/:slug ──► shway:// deep link ──► store fallback after 2s`,
+      diagram: ` React Native app (iOS, Android)
+   screens → Redux slices / context → typed API modules
+      │ REST            │ WebSocket          │ signed upload
+      ▼                 ▼                    ▼
+ ┌─────────────── Heroku ────────────────┐   Cloudinary
+ │ gunicorn + Uvicorn workers (ASGI)     │
+ │  Django + DRF        Channels         │
+ │  user · event · chats · home ·        │──► WhatsApp Cloud API
+ │  notifications · interests · queries  │──► Firebase Cloud Messaging
+ │                                       │◄── RevenueCat webhook
+ │  release phase: migrations            │
+ │  scheduler: reminders, refunds        │
+ └──────┬──────────────────────┬─────────┘
+        ▼                      ▼
+    PostgreSQL            Redis (chat fan-out)`,
     },
     decisions: [
       {
         n: "01",
-        h: "The hero is the product's gesture, not a picture of it.",
-        p: "The deck is six plan cards on GSAP `Draggable`. Release velocity is smoothed on every drag frame (`0.8 × current + 0.2 × previous`), so a short, fast flick decides a card just as a long drag past 110px does. Drag right and a JOIN stamp fades in, left and NOPE does; a miss snaps back on an elastic ease. A match opens a “You Matched!” card through a `clip-path` circle reveal with confetti — and fires an analytics event, so the toy is also measured.",
+        h: "Only a rejected session logs you out.",
+        p: "A failed profile load used to sign people out, whatever the cause. A restarting server would have pushed everyone who opened the app back to login. Now only a 401 does. Anything else keeps the session, says what happened, and retries on a backoff, on return to the app and on reconnect.",
       },
       {
         n: "02",
-        h: "Motion is an enhancement, never a dependency.",
-        p: "Every animated init checks `hasGsap` and `prefers-reduced-motion` before doing anything. With reduced motion the deck still works — buttons and arrow keys decide cards instantly — the gallery becomes a plain snap carousel with no autoplay, the testimonials stop rotating, and the typed text appears whole. Nothing is hidden behind an animation that might not run.",
+        h: "Stop asking so often.",
+        p: "The app polled three endpoints every 15 seconds to decide which tabs needed a red dot, and those polls were about 95% of all requests. I replaced them with one endpoint, called when something has probably changed: a push arrives, a tab gains focus or the app returns. A 90-second backstop covers the rest. An idle open app now sends about 94% fewer requests, with no new WebSocket infrastructure.",
       },
       {
         n: "03",
-        h: "Autoplay that knows when to stop.",
-        p: "The gallery belt scrolls itself and pauses for named reasons — hover, touch, keyboard focus, mouse drag, an arrow nudge, the tab being hidden, the belt being off-screen. Each reason is held and released independently, so one ending never restarts the belt while another still applies. Keyboard focus only counts when it is `:focus-visible`, because a tap also focuses the track and would otherwise freeze it.",
+        h: "Count queries, then prove the output did not change.",
+        p: "I removed N+1 queries from the feed, the join request list, interests and the city page. On a copy of production data I compared old and new responses byte for byte, across 1,524 events for the join request list. A faster endpoint that returns something slightly different breaks apps that I cannot update.",
       },
       {
         n: "04",
-        h: "One clock for scroll and animation.",
-        p: "Lenis is advanced from `gsap.ticker` with lag smoothing off, and every Lenis scroll event calls `ScrollTrigger.update`. Two independent animation loops would let scroll-triggered motion run a frame behind the scroll; one shared ticker keeps them in step. The video modal stops Lenis while it is open and restarts it on close.",
+        h: "Fix the photo before blaming the server.",
+        p: "Uploads were slow. Measurement showed that the image service took one to three seconds and the rest was a 3 to 10 MB camera original on a mobile network. The app now resizes to 1440px and shows progress. I also moved uploads direct to Cloudinary. My numbers said that this would not make them faster. I did it to keep photo traffic off a small web server.",
       },
       {
         n: "05",
-        h: "A redesign that breaks nothing it replaced.",
-        p: "The contact form posts the same fields to the same backend endpoint as before, and `/event-details/<slug>` share links still try the `shway://` deep link first, falling back to the App Store or Play Store after two seconds. A redesign that quietly breaks inbound links and lead capture is a regression, however good it looks.",
+        h: "Login over WhatsApp.",
+        p: "SMS codes were expensive, so I moved phone login to the WhatsApp Cloud API and took on what the hosted provider used to do: expiry, attempt limits, per-IP limits, a daily cost cap, and a failed resend that does not cancel the code already delivered. People without WhatsApp are pointed to Google or Apple.",
       },
       {
         n: "06",
-        h: "Heavy assets load on demand.",
-        p: "The Vimeo iframe has no `src` until the modal opens and is blanked again on close. Gallery and section images are lazy-loaded; only the first deck card's image is preloaded, because it is the largest thing above the fold.",
+        h: "One phone number, one account.",
+        p: "Real people have two Google accounts and one number. Linking never overwrites a number or takes it from another account. It returns a conflict. A person matched to an existing account sees a masked email, so they know which account to prove. This came from watching someone in analytics fail the same step again and again.",
       },
     ],
     proof: {
-      p: "The page is live, and everything here can be checked in its source.",
+      p: "These are measured results. Changes in the app reach a person when they update it.",
       bullets: [
-        "**Structured data** — a JSON-LD graph with `Organization`, `WebSite`, `MobileApplication` and an eight-question `FAQPage` that matches the eight FAQ entries on the page.",
-        "**Crawl surface** — `robots.txt`, `sitemap.xml`, a canonical URL and full Open Graph tags.",
-        "**Accessible interaction** — the deck is a labelled, focusable region that answers to arrow keys; only the top card is exposed to assistive tech; a polite live region announces skips and matches; Escape closes the match dialog.",
-        "**Form validation without a library** — required fields are checked on submit and marked `aria-invalid`, focus moves to the first problem, and the status line says what to fix.",
-        "**Deployed on Vercel** behind HSTS.",
+        "**Join requests screen:** database queries went from 2,012 to 143, and time to list from 3.2s to about 0.55s (135 requests, simulator).",
+        "**City page group list:** from 1,394ms to 63ms on a copy of production data, and the response from 61 KB to 3 KB.",
+        "**Idle badge traffic:** from 12 requests a minute for each open app to under 1.",
+        "**API response time:** 44ms median and 71ms at the 95th percentile (October 2026).",
+        "**Tests:** about 400 backend tests, Jest suites on the app, and scripted Maestro flows on a real Android phone and an iOS simulator.",
+        "**Watching production:** Sentry on the app and the API, and PostHog events across sign-up, plans, chat and purchases.",
+      ],
+    },
+    scope: null,
+    shot: null,
+  },
+
+  {
+    slug: "wishcode",
+    name: "Wishcode",
+    tag: "A public list of app wishes",
+    status: "Live · open source",
+    card:
+      "People post the app that they want in one sentence, with no account. Others add a me-too, developers claim the wish and post a live link, and the people who asked decide if it works. Next.js on Supabase, with duplicate suggestions that match meaning and not only words.",
+    meta: [
+      ["Stack", "Next.js · Supabase · pgvector"],
+      ["Accounts", "None to make a wish"],
+      ["Proof of done", "Voted by the people who asked"],
+    ],
+    links: { live: "https://wishcode-ai.vercel.app", repo: "https://github.com/raghavg27/wishcode" },
+    lede:
+      "People post the apps that they want. Developers build them. The hard part is to let a visitor with no account write to a public site, and still trust what the site shows.",
+    problem: [
+      "A person with an idea for an app has no good place to put it, and a developer who looks for something to build does not know what people want. A public list answers both, but only if it takes a few seconds to add to it.",
+      "A sign up form would stop most visitors. Without one, the same person can post again and again, vote many times or add spam. The site also shows links from developers that nobody has checked, so it needs a fair way to say which links work.",
+    ],
+    approach: {
+      p: [
+        "A wish is one sentence of 20 to 200 characters. Each wish shows how many people want it, which developers build it and what they finish. Developers sign in with GitHub. Visitors do not sign in at all.",
+        "The browser sends every write to the Next.js server. The server checks who is asking and calls a database function. The function applies the rate limits and does the write, so the rules sit in one place.",
+      ],
+      diagram: `Browser
+   │  Server Action (same-origin POST)
+   ▼
+Next.js server
+   │  device cookie or GitHub session
+   │  Turnstile check on each new wish
+   ├────────────► embed function (gte-small, 384 numbers)
+   ▼
+Postgres functions  (only the server can run them)
+   ├─ rate limits
+   ├─ similar wishes  (meaning first, then trigram)
+   ├─ wishes · me-toos · claims · links · votes
+   └─ triggers keep the counts and the status`,
+    },
+    decisions: [
+      {
+        n: "01",
+        h: "No account to make a wish.",
+        p: "The first write puts a random token in an `httpOnly` cookie. The database keeps only a SHA-256 hash of it. That is enough to allow one me-too for each device on each wish, and to know which visitor posted a wish. A visit that only reads gets no cookie.",
+      },
+      {
+        n: "02",
+        h: "The browser never talks to the database.",
+        p: "Row-level security is on for the tables and there are no policies, so the public key can read and write nothing. Every write goes through functions that only the server can run, and every read goes through the server.",
+      },
+      {
+        n: "03",
+        h: "Find duplicates by meaning.",
+        p: "Two people say the same wish in different words. A Supabase Edge Function turns the text into numbers with the gte-small model, and wishes with a similarity of 0.89 or more show before you post, 3 at most. You can add a me-too to one of them or post yours anyway. If the function fails, a text match takes over, because a suggestion must never block a post.",
+      },
+      {
+        n: "04",
+        h: "The people who asked decide if it works.",
+        p: "A link starts as unverified. The vote of the wisher decides. If the wisher does not vote, 3 votes from people who added a me-too decide. A link that is voted down is folded behind a warning.",
+      },
+      {
+        n: "05",
+        h: "A claim does not lock a wish.",
+        p: "Many developers can claim the same wish, claims do not expire and a developer can post a link without a claim. One person who claims and then stops cannot block the others.",
+      },
+      {
+        n: "06",
+        h: "The database keeps the counts.",
+        p: "Triggers update the me-too, claim and link counts and the status of each wish. The numbers stay correct when many writes arrive together, whatever code made the write.",
+      },
+    ],
+    proof: {
+      p: "Anyone can write to this site, so the checks are about abuse as much as about features.",
+      bullets: [
+        "**Unit tests** with Vitest cover validation, votes, sign in, email and the bot check.",
+        "**A SQL smoke test** runs against a scratch database and rolls back all that it did.",
+        "**Rate limits** apply to each device, network and developer. A device can post 2 wishes a day and a shared network 20.",
+        "**No stored IP addresses.** Rate limits use a salted hash that expires within one day.",
+        "**Watching production:** Sentry for errors and PostHog for product analytics.",
       ],
     },
     scope: null,
     shot: {
-      src: "/work/shway-site.png",
-      w: 1600,
-      h: 866,
-      alt: "The Shway landing page hero: the headline “Done going solo?”, App Store and Google Play badges, and a draggable plan card for morning tennis in Cubbon Park, Bengaluru, with skip and like buttons beneath it.",
-      cap: "The live hero. The card is the top of a six-card deck — drag it, flick it, or use the buttons and arrow keys.",
+      src: "/work/wishcode-landing.png",
+      w: 2400,
+      h: 940,
+      alt: "The Wishcode landing page on a dark night sky. A large headline reads I wish there was an app that splits a dinner bill from a photo of the receipt, with a yellow Make a wish button below it.",
+      cap: "The landing page. The headline is the form: finish the sentence and make a wish.",
     },
   },
 
@@ -493,6 +564,160 @@ backend/domain/    pure Python — zero Django imports
         "Hindi i18n strings, receipt OCR, bank linking, native apps",
       ],
     },
+    shot: null,
+  },
+
+  {
+    slug: "gitissue",
+    name: "GitIssue",
+    tag: "Spoken bug reports to GitHub issues",
+    status: "Live · open source",
+    card:
+      "Say what went wrong and GitIssue writes the GitHub issue. It follows the issue template of the repository, checks its list of screen names against the code and looks for duplicates first. Nothing goes to GitHub until you tap Post.",
+    meta: [
+      ["Stack", "Next.js · Supabase · Groq · Gemini"],
+      ["Posting", "Only after you approve"],
+      ["Tests", "Vitest · Playwright · Lighthouse"],
+    ],
+    links: { live: "https://report-git-issue.vercel.app", repo: "https://github.com/raghavg27/gitissue" },
+    lede:
+      "A tester finds a bug on a phone and has to type a long report on a small keyboard. GitIssue lets them say it, then writes the issue the way that the repository asks for it.",
+    problem: [
+      "Good bug reports take effort. They need steps, the screen, the device and the format that the maintainers want. On a phone, many of these are left out, and the same bug is often reported twice.",
+      "A model can write a tidy report from a few spoken words, but it can also invent a screen that does not exist. A report that looks sure and is wrong costs a developer more time than a short honest one.",
+    ],
+    approach: {
+      p: [
+        "You paste a repository link, or change `github.com` in the address of the page to the GitIssue address. You say or type what went wrong. You sign in with GitHub only when you want the draft.",
+        "The analyze step reads the issue templates, the contributing rules, the matching screen files and the recent issues, and searches for duplicates at the same time. One AI call then ranks the duplicates and writes the draft. You read it, change it and post it.",
+      ],
+      diagram: `Spoken or typed report
+   │
+   ▼
+/api/analyze        these run at the same time
+   ├─ repo templates, rules, recent issues
+   ├─ screen and route files that match the words
+   └─ search of open and closed issues
+   │
+   ▼
+One AI call         Groq first, Gemini as backup
+   │  check the screen name list and the labels
+   ▼
+Preview             edit, or ask for a change
+   │  you tap Post
+   ▼
+/api/post  ──►  new issue · comment · reopen · regression`,
+    },
+    decisions: [
+      {
+        n: "01",
+        h: "Screen names are checked against the code.",
+        p: "The model is told to use only names from the scanned code. The draft lists the screen names that it used, and a name stays in that list only if it appears in that code. Labels follow the same rule: only a label that the template or recent issues already use is kept.",
+      },
+      {
+        n: "02",
+        h: "Look for the bug before you report it again.",
+        p: "Open and closed issues are searched first. For an open match you add your findings as a comment. For a closed match you reopen it if you have triage access or you opened it. If not, you comment or file a new issue marked as a possible regression.",
+      },
+      {
+        n: "03",
+        h: "One place writes to GitHub.",
+        p: "Only `/api/post` creates, comments or reopens, and the app calls it only after you tap Post. The issue carries your name, so you have the last word.",
+      },
+      {
+        n: "04",
+        h: "A failed AI does not lose the report.",
+        p: "Groq writes the draft first and Gemini is the backup, with a limit of 20 seconds for each call. If both fail, the draft holds the template of the repository and your own words, and you can edit and post it.",
+      },
+      {
+        n: "05",
+        h: "Protect the GitHub token.",
+        p: "The token is encrypted with AES-256-GCM before it is stored. It sits in a table that only the server can read.",
+      },
+      {
+        n: "06",
+        h: "Ask for sign in late.",
+        p: "You can open a repository and describe the bug first. The app asks for GitHub access only when it needs it, and your draft stays in the browser through the sign in.",
+      },
+    ],
+    proof: {
+      p: "The app posts under the name of a real person, so each step before the post is tested.",
+      bullets: [
+        "**Unit tests** cover the draft rules, duplicate choices, templates, encryption and rate limits.",
+        "**Database tests** run the migrations and check them.",
+        "**End-to-end tests** with Playwright cover accessibility, security and use without JavaScript.",
+        "**CI on every push** runs lint, type check, unit tests, build and end-to-end tests.",
+        "**A Lighthouse budget** for speed is checked with one command.",
+        "**Rate limit keys are hashes**, so no raw IP address or user ID is stored in that table.",
+      ],
+    },
+    scope: null,
+    shot: null,
+  },
+
+  {
+    slug: "steno",
+    name: "Steno",
+    tag: "Writing standard for AI prose",
+    status: "Shipped · on sale",
+    card:
+      "A writing standard that makes AI-generated prose read as though a person wrote it — used as a checklist while drafting, or as an editing pass over text that already sounds machine-written. Rules are tiered so structure and stance get fixed before cosmetic tells. Product, copy, brand and front end built end to end by one person.",
+    meta: [
+      ["Ships as", "Claude skill · portable prompt"],
+      ["Model", "One-time purchase"],
+      ["Built", "Product · copy · brand · front end"],
+    ],
+    links: { live: "https://steno-ai.vercel.app", repo: "https://github.com/raghavg27/steno" },
+    lede:
+      "A product, not a repository. Steno is a writing standard that stops AI prose announcing itself — sold as a one-time purchase, with the rules, the copy, the brand, the landing page and the payment flow all built by the person who wrote the rules.",
+    problem: [
+      "Everyone can tell when something was written by a language model and almost nobody can say why. It is not grammar. It is inflated openers, the rule of three, participial padding, uniform sentence rhythm, em dashes at twice human density — a dozen habits the model reaches for when it has nothing specific to say.",
+      "The advice that exists is vague: “write naturally”, “add personality”. Steno names twelve families of tells and gives each one a concrete substitution, so the fix is mechanical rather than a matter of taste you either have or do not.",
+    ],
+    approach: {
+      p: [
+        "Two artifacts. An instruction layer that sits in custom instructions, project instructions or a system prompt, so the model writes clean text from the start instead of you fixing it afterwards — shipped in four versions for ChatGPT, Claude projects and styles, a short variant for character limits, and a per-message variant for any chat. And a skills file that runs as an editing pass over text you already have, in the Claude Skills format, working as a plain prompt if you do not use skills.",
+      ],
+      diagram: null,
+    },
+    decisions: [
+      {
+        n: "01",
+        h: "Two hard constraints hold the whole thing together.",
+        p: "Nothing invented, nothing dropped. An edit changes how the prose reads, never what it says. That single rule is what makes the standard safe to run over someone else's copy, and it is why the editing pass returns text unchanged when the text is already clean instead of finding something to do.",
+      },
+      {
+        n: "02",
+        h: "Tiered rules, not a flat checklist.",
+        p: "Fixing em-dash density in a paragraph that has no stance is polish applied to a broken thing. The tiers force structure and stance first and leave cosmetic tells last, so the pass cannot produce prose that is locally clean and globally empty.",
+      },
+      {
+        n: "03",
+        h: "No claim about beating detectors.",
+        p: "Detector scores move and none of them publish their method, so any promise about them is a promise you cannot keep. Steno targets the part a writer can actually control — the patterns that make a human reader stop and think a bot wrote this. Refusing the easy marketing claim is the reason the honest one is worth something.",
+      },
+      {
+        n: "04",
+        h: "No app, no login, no subscription.",
+        p: "The product is text. Payment runs through Buy Me a Coffee — card or UPI — files unlock on the page as soon as it clears, and a copy goes to email. Wrapping an account system around it would have added a database, a support surface and a churn problem, for no benefit to anyone buying it.",
+      },
+      {
+        n: "05",
+        h: "The site is written in the standard it sells.",
+        p: "Three long-form guide pages double as the SEO surface and as the proof. If the copy read like AI output, the product would be its own counter-example — which is a useful kind of pressure to put on your own landing page.",
+      },
+    ],
+    proof: {
+      p: "The demonstration is the landing page, and it is falsifiable in one click.",
+      bullets: [
+        "**A live before/after the visitor can toggle.** On the full sample: 11 tells found, 118 words became 51, every claim kept.",
+        "**Hand-written HTML and CSS**, no build step and no dependencies — original SVG logo mark rendered out to a full favicon and app-icon set.",
+        "**Structured data for Product, FAQ, Article and breadcrumbs**, plus a sitemap and crawl rules that admit assistant bots.",
+        "**The Open Graph card is generated from source HTML** rather than hand-edited in an image tool, so it regenerates instead of drifting.",
+        "**Deployed on Vercel** with clean URLs, an explicit cache policy and security headers.",
+      ],
+    },
+    scope: null,
     shot: null,
   },
 
@@ -701,72 +926,6 @@ Cited answer + source URLs + route pill + response time`,
       cap: "The Streamlit UI. The sidebar carries the live pipeline; the chat carries source chips, the route the query took, and the time it took.",
     },
   },
-
-  {
-    slug: "steno",
-    name: "Steno",
-    tag: "Writing standard for AI prose",
-    status: "Shipped · on sale",
-    card:
-      "A writing standard that makes AI-generated prose read as though a person wrote it — used as a checklist while drafting, or as an editing pass over text that already sounds machine-written. Rules are tiered so structure and stance get fixed before cosmetic tells. Product, copy, brand and front end built end to end by one person.",
-    meta: [
-      ["Ships as", "Claude skill · portable prompt"],
-      ["Model", "One-time purchase"],
-      ["Built", "Product · copy · brand · front end"],
-    ],
-    links: { live: "https://steno-ai.vercel.app", repo: "https://github.com/raghavg27/steno" },
-    lede:
-      "A product, not a repository. Steno is a writing standard that stops AI prose announcing itself — sold as a one-time purchase, with the rules, the copy, the brand, the landing page and the payment flow all built by the person who wrote the rules.",
-    problem: [
-      "Everyone can tell when something was written by a language model and almost nobody can say why. It is not grammar. It is inflated openers, the rule of three, participial padding, uniform sentence rhythm, em dashes at twice human density — a dozen habits the model reaches for when it has nothing specific to say.",
-      "The advice that exists is vague: “write naturally”, “add personality”. Steno names twelve families of tells and gives each one a concrete substitution, so the fix is mechanical rather than a matter of taste you either have or do not.",
-    ],
-    approach: {
-      p: [
-        "Two artifacts. An instruction layer that sits in custom instructions, project instructions or a system prompt, so the model writes clean text from the start instead of you fixing it afterwards — shipped in four versions for ChatGPT, Claude projects and styles, a short variant for character limits, and a per-message variant for any chat. And a skills file that runs as an editing pass over text you already have, in the Claude Skills format, working as a plain prompt if you do not use skills.",
-      ],
-      diagram: null,
-    },
-    decisions: [
-      {
-        n: "01",
-        h: "Two hard constraints hold the whole thing together.",
-        p: "Nothing invented, nothing dropped. An edit changes how the prose reads, never what it says. That single rule is what makes the standard safe to run over someone else's copy, and it is why the editing pass returns text unchanged when the text is already clean instead of finding something to do.",
-      },
-      {
-        n: "02",
-        h: "Tiered rules, not a flat checklist.",
-        p: "Fixing em-dash density in a paragraph that has no stance is polish applied to a broken thing. The tiers force structure and stance first and leave cosmetic tells last, so the pass cannot produce prose that is locally clean and globally empty.",
-      },
-      {
-        n: "03",
-        h: "No claim about beating detectors.",
-        p: "Detector scores move and none of them publish their method, so any promise about them is a promise you cannot keep. Steno targets the part a writer can actually control — the patterns that make a human reader stop and think a bot wrote this. Refusing the easy marketing claim is the reason the honest one is worth something.",
-      },
-      {
-        n: "04",
-        h: "No app, no login, no subscription.",
-        p: "The product is text. Payment runs through Buy Me a Coffee — card or UPI — files unlock on the page as soon as it clears, and a copy goes to email. Wrapping an account system around it would have added a database, a support surface and a churn problem, for no benefit to anyone buying it.",
-      },
-      {
-        n: "05",
-        h: "The site is written in the standard it sells.",
-        p: "Three long-form guide pages double as the SEO surface and as the proof. If the copy read like AI output, the product would be its own counter-example — which is a useful kind of pressure to put on your own landing page.",
-      },
-    ],
-    proof: {
-      p: "The demonstration is the landing page, and it is falsifiable in one click.",
-      bullets: [
-        "**A live before/after the visitor can toggle.** On the full sample: 11 tells found, 118 words became 51, every claim kept.",
-        "**Hand-written HTML and CSS**, no build step and no dependencies — original SVG logo mark rendered out to a full favicon and app-icon set.",
-        "**Structured data for Product, FAQ, Article and breadcrumbs**, plus a sitemap and crawl rules that admit assistant bots.",
-        "**The Open Graph card is generated from source HTML** rather than hand-edited in an image tool, so it regenerates instead of drifting.",
-        "**Deployed on Vercel** with clean URLs, an explicit cache policy and security headers.",
-      ],
-    },
-    scope: null,
-    shot: null,
-  },
 ];
 
 // The AI-evaluation writeup is a case study but not a venture: it has no repo to
@@ -878,7 +1037,25 @@ export const ventures = caseStudies.map((c) => ({
   meta: c.meta,
   live: c.links.live,
   repo: c.links.repo,
+  appStore: c.links.appStore,
+  playStore: c.links.playStore,
 }));
+
+// Side projects. A small row under the Building grid, with no case study.
+export const hobbies = [
+  {
+    name: "Song Hop",
+    line: "Paste a song or album link and get the same music on Spotify, Apple Music and YouTube Music.",
+    live: "https://song-stream-eta.vercel.app",
+    repo: "https://github.com/raghavg27/song-stream",
+  },
+  {
+    name: "Hisaab",
+    line: "A tracker for teen patti nights that records who owes what. It moves no money.",
+    live: "https://hisaab-liart-kappa.vercel.app",
+    repo: "https://github.com/raghavg27/hisaab",
+  },
+];
 
 // -----------------------------------------------------------------------------
 // The Systems band — the system-design showcase. Like `ventures`, it is a
@@ -964,7 +1141,7 @@ export const roles = [
   },
   {
     co: "Shway",
-    line: "I built the social events app from zero and shipped it to the App Store and Google Play, where real people use it to meet up. I own it end to end, I cut some screens from over a second to about 30 milliseconds, and I act on live user feedback.",
+    line: "I built the social events app from zero and shipped it to the App Store and Google Play, where real people use it to meet up. I own it end to end, I cut the city page list from 1,394 milliseconds to 63, and I act on live user feedback.",
     role: "Software Engineer — Quality Assurance",
     dates: "Jun 2023 — Sep 2025",
     loc: "Remote",
