@@ -132,7 +132,7 @@ export const services = [
       "Set up for Google and social sharing",
     ],
     proof: { label: "Shway: animated landing page", href: "/work/shway" },
-    turnaround: "1–3 weeks",
+    turnaround: "1–2 weeks",
   },
   {
     slug: "apps",
@@ -144,7 +144,7 @@ export const services = [
       "PostgreSQL database, ready to deploy",
     ],
     proof: { label: "Squared Up: payments app", href: "/work/squared-up" },
-    turnaround: "4–8 weeks to a first release",
+    turnaround: "3–5 weeks for a first release",
   },
   {
     slug: "automation",
@@ -156,7 +156,7 @@ export const services = [
       "Finished reports, ready to use",
     ],
     proof: { label: "Equity Crew: research agents", href: "/work/equity-crew" },
-    turnaround: "1–3 weeks",
+    turnaround: "1–2 weeks",
   },
   {
     slug: "rag",
@@ -168,7 +168,7 @@ export const services = [
       "Fast replies",
     ],
     proof: { label: "Git Guide: documentation assistant", href: "/work/git-guide" },
-    turnaround: "2–4 weeks",
+    turnaround: "1–2 weeks",
   },
   {
     slug: "aeo",
@@ -180,7 +180,7 @@ export const services = [
       "Content written to be quoted",
     ],
     proof: { label: "Steno: structured data and crawler rules", href: "/work/steno" },
-    turnaround: "1–2 weeks",
+    turnaround: "3–5 days",
   },
   {
     slug: "security",
@@ -192,7 +192,7 @@ export const services = [
       "Findings ranked by risk, with fixes",
     ],
     proof: { label: "Squared Up: access rule tests", href: "/work/squared-up" },
-    turnaround: "1–3 weeks",
+    turnaround: "3–7 days",
   },
   {
     slug: "evaluation",
@@ -204,7 +204,7 @@ export const services = [
       "Clear pass or fail results",
     ],
     proof: { label: "How I test an AI agent", href: "/work/ai-agent-evaluation" },
-    turnaround: "2–4 weeks for a first eval suite",
+    turnaround: "1–2 weeks for a first test set",
   },
   {
     slug: "testing",
@@ -216,7 +216,7 @@ export const services = [
       "Runs automatically on every change",
     ],
     proof: { label: "Record: 60–70% less manual testing", href: "#record" },
-    turnaround: "2–4 weeks for a first suite in CI",
+    turnaround: "1–2 weeks for a first set of tests",
   },
 ];
 
