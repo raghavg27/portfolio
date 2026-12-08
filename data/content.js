@@ -227,33 +227,37 @@ export const servicesSection = {
 };
 
 // -----------------------------------------------------------------------------
-// The Method band — how the speed and the proof fit together. AI is named in
-// the Build step and nowhere else on purpose: it is the tool, not the pitch.
+// The Method band: what happens to a project. Each step says what I do and what
+// the client gets. `example` is optional.
 // -----------------------------------------------------------------------------
 export const method = {
   folio: "§ How I work",
-  intro:
-    "AI writes a lot of my first drafts — code, tests, copy. That is what lets one engineer move at the pace of a team. What it does not do is decide when the work is right. That part is five years of test engineering, and it is built into every step.",
+  intro: "You always know what is being built and how it is checked.",
   steps: [
     {
-      no: "Step 01 · Spec",
-      h: "Pin down what done means.",
-      p: "Before any code: the outcome, the edge cases, and the check that will prove it. On Squared Up that was a written domain spec whose worked examples later became the test suite.",
+      no: "Step 01 · Agree",
+      h: "Agree on the goal.",
+      p: "We decide what “done” means before I write code.",
+      get: "A short written plan",
     },
     {
       no: "Step 02 · Build",
-      h: "Build with Claude in the loop.",
-      p: "Claude Code is my main engineering tool, set up per project: context engineering in a project memory file that records the architecture and its contracts, custom skills, MCP servers for the browser and outside tools, and sub-agents for parallel research and review. Plan first, then build, then check the result in a real browser. It is how a solo build covers frontend, backend and infrastructure without cutting corners.",
+      h: "Build in small parts.",
+      p: "I use AI to move faster, one small part at a time.",
+      get: "A working version you can try early",
     },
     {
-      no: "Step 03 · Verify",
-      h: "Prove it, don't eyeball it.",
-      p: "Property-based tests on money math, schema guardrails on agent output, relevance floors on retrieval, verifiers checked against a reference solution. AI speeds up the writing; the checks make it safe to ship.",
+      no: "Step 03 · Check",
+      h: "Test what must not fail.",
+      p: "I test the parts that matter most, such as payments and logins.",
+      get: "Proof that they work",
+      example: { label: "Example: money rules in Squared Up", href: "/work/squared-up" },
     },
     {
-      no: "Step 04 · Ship",
-      h: "Ship small, then widen.",
-      p: "Dockerised, deployed, observable — and honest about scope: what shipped, what is parked, and why. Then the next loop starts from real use instead of guesses.",
+      no: "Step 04 · Launch",
+      h: "Go live and watch.",
+      p: "I put it live and watch for problems.",
+      get: "A live product and a list of what comes next",
     },
   ],
 };
