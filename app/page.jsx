@@ -17,8 +17,8 @@ export default function Home() {
   return (
     <>
       <Motion />
-      <Ribbon />
       <Masthead />
+      <Ribbon />
       <main>
         <Hero />
         <Services />
