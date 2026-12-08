@@ -72,9 +72,9 @@ export const hero = {
   lede:
     "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
   figures: [
-    { n: "5 yrs", lines: ["Owning quality", "across QA, SDET & AI eval roles"] },
-    { n: "4", lines: ["Products shipped solo", "from spec to working software"] },
-    { n: "2", lines: ["Live products you can open", "Shway and Steno, both online today"] },
+    { n: "5 yrs", lines: ["Building, shipping products"] },
+    { n: "6", lines: ["Products shipped solo", "from spec to working software"] },
+    { n: "1", lines: ["Goal", "Ship trust: secure, private, and honest products"] },
   ],
   nowBuilding: [
     { label: "Squared Up", href: "/work/squared-up" },
