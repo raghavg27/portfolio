@@ -76,11 +76,23 @@ export const hero = {
     { n: "6", lines: ["Products shipped solo", "from spec to working software"] },
     { n: "1", lines: ["Goal", "Ship trust: secure, private, and honest products"] },
   ],
-  nowBuilding: [
-    { label: "Squared Up", href: "/work/squared-up" },
-    { label: "Equity Crew", href: "/work/equity-crew" },
-    { label: "Git Guide", href: "/work/git-guide" },
-    { label: "Steno", href: "/work/steno" },
+  // The link rows under the figures. `external` opens in a new tab.
+  rows: [
+    {
+      title: "Live",
+      links: [
+        { label: "Shway", href: "/work/shway" },
+        { label: "Wishcode", href: "https://wishcode-ai.vercel.app", external: true },
+        { label: "Steno", href: "/work/steno" },
+        { label: "GitIssue", href: "https://report-git-issue.vercel.app", external: true },
+        { label: "Git Guide", href: "/work/git-guide" },
+        { label: "Equity Crew", href: "/work/equity-crew" },
+      ],
+    },
+    {
+      title: "Now building",
+      links: [{ label: "Squared Up", href: "/work/squared-up" }],
+    },
   ],
 };
 

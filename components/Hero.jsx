@@ -43,17 +43,24 @@ export default function Hero() {
         </div>
 
         <div className="nowline">
+          {hero.rows.map((row) => (
+            <div className="row" key={row.title}>
+              <b>{row.title}</b>
+              {row.links.map((item, i) => (
+                <span key={item.label}>
+                  <a
+                    href={item.href}
+                    {...(item.external && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    {item.label}
+                  </a>
+                  {i < row.links.length - 1 ? " · " : ""}
+                </span>
+              ))}
+            </div>
+          ))}
           <div className="row">
-            <b>Now building</b>
-            {hero.nowBuilding.map((item, i) => (
-              <span key={item.label}>
-                <a href={item.href}>{item.label}</a>
-                {i < hero.nowBuilding.length - 1 ? " · " : ""}
-              </span>
-            ))}
-          </div>
-          <div className="row">
-            <b>Selected work</b>
+            <b>Developer account</b>
             <a
               className="ghlink"
               href={site.github}

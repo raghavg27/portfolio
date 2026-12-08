@@ -32,7 +32,7 @@ npm run start
 Everything you will want to change is in **`data/content.js`**:
 
 - `site` — name, tagline, email, GitHub, LinkedIn, phone
-- `hero` — headline lede, the three figures, the "now building" links
+- `hero` — headline lede, the three figures, the "live" and "now building" links
 - `believe` — the intro line and the three principles
 - `ventures` — your projects (name, status, description, meta, optional repo link)
 - `roles` — work history; wrap emphasis in `**double asterisks**` to render it bold
