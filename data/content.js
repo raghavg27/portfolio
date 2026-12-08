@@ -55,15 +55,16 @@ export const cta = {
     arw: "↗",
   },
   work: { label: "Read the case studies", href: "/work", arw: "→" },
-  heroNote: "Taking new projects, remote and worldwide. Replies within a day.",
+  heroNote: "Taking new projects. Available for full time roles. Remote and worldwide. Replies within a day.",
   footerNote: "Remote, worldwide · Independent contractor, invoiced from India.",
 };
 
 export const ticker = [
-  { strong: "Taking new projects", rest: " · Remote, worldwide", dot: true },
-  { rest: "Websites · Full-stack apps · RAG · AI automation" },
-  { rest: "AEO · Security audits · AI evaluation" },
-  { rest: "Delhi–NCR · India" },
+  { strong: "Taking new projects", rest: " · Open to full time roles", dot: true },
+  { rest: "Websites · Web apps · AI automation · RAG chatbots" },
+  { rest: "AI search (AEO) · Security audits · AI evaluation · Test automation" },
+  { rest: "5 years of building · 7 products shipped" },
+  { rest: "Delhi–NCR, India · Remote, worldwide" },
 ];
 
 export const hero = {
@@ -1104,58 +1105,55 @@ export const hobbies = [
 ];
 
 // -----------------------------------------------------------------------------
-// The Systems band — the system-design showcase. Like `ventures`, it is a
-// projection of `caseStudies`: the diagram and the decision headlines are read
-// from the case study, so the two cannot drift apart. Only `concerns` (the
-// chips) is written here, and each one names something the case study covers.
+// The Systems band — the system-design showcase. `main` gets most of the space
+// and `others` get one line each. Names are read from `caseStudies`. Every
+// number in `main` must also be in its case study (a test checks this). Add a
+// new project to `others`, or the test fails.
 // -----------------------------------------------------------------------------
 export const systems = {
   folio: "§ System design",
   intro:
-    "Here is how three of the projects above are **built inside**. Speed only helps if the design is right. Each one shows the main parts, how data moves, and the **key decisions**. Each one links to the full case study.",
-  picks: [
-    {
-      slug: "squared-up",
-      concerns: [
-        "Modular monolith",
-        "Framework-free domain core",
-        "Idempotent mutations",
-        "Derived, never stored, state",
-        "Authz matrix as tests",
-      ],
-    },
-    {
-      slug: "equity-crew",
-      concerns: [
-        "Parallel fan-out",
-        "Schema-first output",
-        "Guardrail and retry loop",
-        "Preflight validation",
-      ],
-    },
-    {
-      slug: "git-guide",
-      concerns: [
-        "Query routing",
-        "Async pre-processing",
-        "Relevance floor",
-        "Local embeddings · $0 to run",
-      ],
-    },
+    "I design the whole system: the app, the server, the data and the services around them. Shway is the largest, with **7,000+ registered users**. I measure how it behaves and I fix what is **slow or fragile**.",
+  main: {
+    slug: "shway",
+    status: "Live on iOS and Android",
+    stats: [
+      ["7,000+", "registered users"],
+      ["~150", "server endpoints"],
+      ["35+", "data models"],
+      ["44ms", "half of requests finish within this"],
+      ["71ms", "95% of requests finish within this"],
+    ],
+    flow: [
+      ["Phone app", "React Native, iOS and Android"],
+      ["One server", "Django: requests and live chat"],
+      ["Data", "PostgreSQL for records, Redis for chat"],
+    ],
+    outside: [
+      ["Cloudinary", "Photos go straight from the phone"],
+      ["WhatsApp", "Login codes"],
+      ["Firebase", "Push notifications"],
+      ["RevenueCat", "Payment updates"],
+    ],
+    decisions: [
+      ["Speed", "On the join requests screen, database queries fell from **2,012 to 143**."],
+      ["Load", "An open but unused app now sends about **94% fewer** requests."],
+      ["Failure", "A server error **no longer signs people out**."],
+      ["Trade-off", "**One server**, not many services, so a small team has one thing to deploy."],
+    ],
+  },
+  others: [
+    { slug: "squared-up", line: "Money is stored as whole numbers, so splits always add up." },
+    { slug: "wishcode", line: "The browser never talks to the database." },
+    { slug: "gitissue", line: "A second AI takes over if the first one fails." },
+    { slug: "equity-crew", line: "Four AI teams research a stock at the same time." },
+    { slug: "git-guide", line: "Text that does not match well enough is never used in an answer." },
   ],
 };
 
-export const systemDesigns = systems.picks.map(({ slug, concerns }) => {
-  const c = caseStudies.find((s) => s.slug === slug);
-  return {
-    slug,
-    name: c.name,
-    tag: c.tag,
-    concerns,
-    diagram: c.approach.diagram,
-    decisions: c.decisions.map((d) => d.h),
-  };
-});
+const studyName = (slug) => caseStudies.find((c) => c.slug === slug).name;
+export const mainSystem = { ...systems.main, name: studyName(systems.main.slug) };
+export const otherSystems = systems.others.map((o) => ({ ...o, name: studyName(o.slug) }));
 
 export const roles = [
   {
@@ -1188,7 +1186,7 @@ export const roles = [
   {
     co: "Shway",
     line: "I built the social events app **from zero** and shipped it to the **App Store and Google Play**, where real people use it to meet up.",
-    role: "Software Engineer — Quality Assurance",
+    role: "Founding Software Engineer",
     dates: "Jun 2023 — Sep 2025",
     loc: "Remote",
     bullets: [

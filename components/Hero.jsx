@@ -22,7 +22,7 @@ export default function Hero() {
             <CtaButton item={cta.book} variant="primary" />
             <CtaButton item={cta.services} variant="ghost" />
           </div>
-          <p className="cta-note">{cta.heroNote}</p>
+          <p className="cta-note"><Lines text={cta.heroNote} /></p>
         </div>
 
         <div className="figures ruled">

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { caseStudies, hero, hobbies, roles, services, ventures } from "../data/content.js";
+import { caseStudies, hero, hobbies, roles, services, systems, ventures } from "../data/content.js";
 
 test("the shway study is the app, with store links", () => {
   const s = caseStudies.find((c) => c.slug === "shway");
@@ -64,4 +64,18 @@ test("new case studies claim only what their code does", () => {
   assert.doesNotMatch(text("gitissue"), /cannot invent|how well the model listens|screen names that are really in the code/);
   // Some Wishcode reads query tables directly from the server.
   assert.doesNotMatch(text("wishcode"), /Every read and write goes through functions/);
+});
+
+test("every project is in the system design section, except steno", () => {
+  const shown = [systems.main.slug, ...systems.others.map((o) => o.slug)];
+  // Steno is a writing standard, so it has no system to show.
+  const expected = caseStudies.map((c) => c.slug).filter((slug) => slug !== "steno");
+  assert.deepEqual([...shown].sort(), expected.sort());
+  assert.equal(systems.main.slug, "shway");
+});
+
+test("the system design numbers come from the shway study", () => {
+  const study = JSON.stringify(caseStudies.find((c) => c.slug === "shway"));
+  const numbers = JSON.stringify([systems.main.stats, systems.main.decisions]).match(/\d(?:[\d,.]*\d)?(?:ms|s\b|%)?/g);
+  for (const n of numbers) assert.ok(study.includes(n), `${n} is not in the case study`);
 });
