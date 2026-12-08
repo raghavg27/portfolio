@@ -754,7 +754,8 @@ Preview             edit, or ask for a change
     status: "Shipped · open source",
     card: [
       "A team of AI agents that researches a stock for you.",
-      "**Five agents** study the company numbers, the news, price trends and similar companies.",
+      "**Four agents** study the company numbers, the news, price trends and similar companies at the same time.",
+      "**Two more agents** then combine the findings and make the call.",
       "You get a **BUY, HOLD or SELL** call with a confidence score.",
       "You also get a **PDF report**.",
     ],
