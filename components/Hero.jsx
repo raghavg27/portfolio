@@ -11,7 +11,7 @@ export default function Hero() {
         </div>
 
         <h1>
-          AI made building fast. I make it fast <em>and right</em>.
+          The code is cheap now. <em>Judgment isn&apos;t</em>.
         </h1>
 
         <p className="lede">{hero.lede}</p>

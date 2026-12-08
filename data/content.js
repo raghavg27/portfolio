@@ -70,7 +70,7 @@ export const hero = {
   eyebrowLeft: "Full-stack & AI engineer",
   eyebrowRight: "Remote · Worldwide",
   lede:
-    "I design and build websites, full apps, RAG pipelines and AI automation — with AI deep in my workflow, so one engineer covers what used to need a team. Five years as the last quality gate before release is why it holds up after launch: everything below was built to be proved, not just demoed.",
+    "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
   figures: [
     { n: "5 yrs", lines: ["Owning quality", "across QA, SDET & AI eval roles"] },
     { n: "4", lines: ["Products shipped solo", "from spec to working software"] },
