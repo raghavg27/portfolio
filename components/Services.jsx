@@ -31,8 +31,12 @@ export default function Services() {
               ) : null}
               <div className="service-links">
                 {s.proof ? (
-                  <a className="proof-link" href={s.proof.href}>
-                    {s.proof.label} <span className="arw">→</span>
+                  <a
+                    className="proof-link"
+                    href={s.proof.href}
+                    {...(s.proof.external && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    {s.proof.label} <span className="arw">{s.proof.external ? "↗" : "→"}</span>
                   </a>
                 ) : null}
               </div>

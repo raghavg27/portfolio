@@ -73,7 +73,7 @@ export const hero = {
     "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
   figures: [
     { n: "5 yrs", lines: ["Building, shipping products"] },
-    { n: "6 Products", lines: ["Shipped solo", "from spec to working software"] },
+    { n: "6 Products", lines: ["Shipped", "from spec to working software"] },
     { n: "1 Goal", lines: ["Ship trust: secure, private, and honest products"] },
   ],
   // The link rows under the figures. `external` opens in a new tab.
@@ -81,7 +81,7 @@ export const hero = {
     {
       title: "Live",
       links: [
-        { label: "Shway", href: "/work/shway" },
+        { label: "Shway App", href: "/work/shway" },
         { label: "Wishcode", href: "https://wishcode-ai.vercel.app", external: true },
         { label: "Steno", href: "/work/steno" },
         { label: "GitIssue", href: "https://report-git-issue.vercel.app", external: true },
@@ -131,7 +131,7 @@ export const services = [
       "Smooth animation that holds attention",
       "Set up for Google and social sharing",
     ],
-    proof: { label: "Shway: animated landing page", href: "/work/shway" },
+    proof: { label: "Shway Website Landing Page", href: "https://www.letshway.com", external: true },
     turnaround: "1–2 weeks",
   },
   {
@@ -947,7 +947,7 @@ export const roles = [
   },
   {
     co: "Shway",
-    line: "I built the social events app from zero and shipped it to the App Store and Google Play, where real people use it to meet up. I own it end to end, I cut some screens from over a second to about 30 milliseconds, and I act on live user feedback.",
+    line: "I built the social events app from zero and shipped it to the App Store and Google Play, where real people use it to meet up. I own it end to end, I cut the city page list from 1,394 milliseconds to 63, and I act on live user feedback.",
     role: "Software Engineer — Quality Assurance",
     dates: "Jun 2023 — Sep 2025",
     loc: "Remote",
