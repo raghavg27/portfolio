@@ -19,7 +19,6 @@ export default function Hero() {
         <div className="cta">
           <div className="cta-row">
             <CtaButton item={cta.book} variant="primary" />
-            <CtaButton item={cta.whatsapp} />
             <CtaButton item={cta.services} variant="ghost" />
           </div>
           <p className="cta-note">{cta.heroNote}</p>
