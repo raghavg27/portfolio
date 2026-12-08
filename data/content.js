@@ -73,8 +73,8 @@ export const hero = {
     "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
   figures: [
     { n: "5 yrs", lines: ["Building, shipping products"] },
-    { n: "6", lines: ["Products shipped solo", "from spec to working software"] },
-    { n: "1", lines: ["Goal", "Ship trust: secure, private, and honest products"] },
+    { n: "6 Products", lines: ["Shipped solo", "from spec to working software"] },
+    { n: "1 Goal", lines: ["Ship trust: secure, private, and honest products"] },
   ],
   // The link rows under the figures. `external` opens in a new tab.
   rows: [
