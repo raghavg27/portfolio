@@ -35,6 +35,7 @@ Everything you will want to change is in **`data/content.js`**:
 - `hero` — headline lede, the three figures, the "live" and "now building" links
 - `believe` — the intro line and the three principles
 - `ventures` — your projects (name, status, description, meta, optional repo link)
+- `hobbies`: your side projects (name, one line, live link, code link)
 - `roles` — work history; wrap emphasis in `**double asterisks**` to render it bold
 - `skills` — the grouped toolkit and education
 - `contact` — the closing line
