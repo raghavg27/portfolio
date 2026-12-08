@@ -60,10 +60,11 @@ export const cta = {
 };
 
 export const ticker = [
-  { strong: "Taking new projects", rest: " · Remote, worldwide", dot: true },
-  { rest: "Websites · Full-stack apps · RAG · AI automation" },
-  { rest: "AEO · Security audits · AI evaluation" },
-  { rest: "Delhi–NCR · India" },
+  { strong: "Taking new projects", rest: " · Open to full time roles", dot: true },
+  { rest: "Websites · Web apps · AI automation · RAG chatbots" },
+  { rest: "AI search (AEO) · Security audits · AI evaluation · Test automation" },
+  { rest: "5 years of building · 7 products shipped" },
+  { rest: "Delhi–NCR, India · Remote, worldwide" },
 ];
 
 export const hero = {
