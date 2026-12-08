@@ -55,7 +55,7 @@ export const cta = {
     arw: "↗",
   },
   work: { label: "Read the case studies", href: "/work", arw: "→" },
-  heroNote: "Taking new projects, remote and worldwide. Replies within a day.",
+  heroNote: "Taking new projects. Available for full time roles. Remote and worldwide. Replies within a day.",
   footerNote: "Remote, worldwide · Independent contractor, invoiced from India.",
 };
 
