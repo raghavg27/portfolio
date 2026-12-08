@@ -1,4 +1,5 @@
 import { skills } from "@/data/content";
+import Lines from "@/components/Lines";
 
 export default function Skills() {
   return (
@@ -13,7 +14,7 @@ export default function Skills() {
 
         <div className="skills-wrap">
           <div className="skills-note reveal">
-            {skills.note}
+            <Lines text={skills.note} />
             <div className="edu">
               <div className="d">{skills.education.school}</div>
               <div className="m">{skills.education.detail}</div>

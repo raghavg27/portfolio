@@ -1,5 +1,6 @@
 import { hero, site, cta } from "@/data/content";
 import CtaButton from "@/components/CtaButton";
+import Lines from "@/components/Lines";
 
 export default function Hero() {
   return (
@@ -14,7 +15,7 @@ export default function Hero() {
           The code is cheap now. <em>Judgment isn&apos;t</em>.
         </h1>
 
-        <p className="lede">{hero.lede}</p>
+        <p className="lede"><Lines text={hero.lede} /></p>
 
         <div className="cta">
           <div className="cta-row">

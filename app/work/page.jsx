@@ -5,6 +5,7 @@ import Colophon from "@/components/Colophon";
 import CtaButton from "@/components/CtaButton";
 import Motion from "@/components/Motion";
 import PageBar from "@/components/PageBar";
+import Lines from "@/components/Lines";
 
 export const metadata = {
   title: "Case studies — Raghav Gupta",
@@ -37,9 +38,7 @@ export default function WorkIndex() {
               The long version of <em>what I build</em>.
             </h1>
             <p className="study-lede">
-              Cards are for scanning. These are the writeups — what the problem
-              actually was, which decisions were load-bearing, and how each system
-              is proved to work rather than asserted to.
+              <Lines text="The cards give you a quick look. These pages tell the **full story**. Each one shows the **problem**, the **main decisions** and the **proof** that it works." />
             </p>
           </header>
 
@@ -53,7 +52,9 @@ export default function WorkIndex() {
                   <span className="st">{s.status}</span>
                 </div>
                 <div className="body">
-                  <p>{s.lede}</p>
+                  <p>
+                    <Lines text={s.lede} />
+                  </p>
                   <dl>
                     {s.meta.map(([k, v]) => (
                       <Fragment key={k}>

@@ -55,12 +55,12 @@ export const cta = {
     arw: "↗",
   },
   work: { label: "Read the case studies", href: "/work", arw: "→" },
-  heroNote: "Taking new projects — remote, worldwide. Replies within a day.",
+  heroNote: "Taking new projects, remote and worldwide. Replies within a day.",
   footerNote: "Remote, worldwide · Independent contractor, invoiced from India.",
 };
 
 export const ticker = [
-  { strong: "Taking new projects", rest: " — Remote, worldwide", dot: true },
+  { strong: "Taking new projects", rest: " · Remote, worldwide", dot: true },
   { rest: "Websites · Full-stack apps · RAG · AI automation" },
   { rest: "AEO · Security audits · AI evaluation" },
   { rest: "Delhi–NCR · India" },
@@ -70,7 +70,7 @@ export const hero = {
   eyebrowLeft: "Full-stack & AI engineer",
   eyebrowRight: "Remote · Worldwide",
   lede:
-    "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
+    "I build products that **hold up in real use**. AI tools give me **speed**, and experience gives me **judgment**. AI now handles much of the code, so I care about the system around it. I look at how it is designed, who can see the data, how it holds up against attack, and whether users can **trust** it.",
   figures: [
     { n: "5 yrs", lines: ["Building, shipping products"] },
     { n: "7 Products", lines: ["Shipped", "from spec to working software"] },
@@ -105,12 +105,12 @@ export const now = {
   folio: "§ Current assignment",
   meta: "Handshake AI · Contract · Since March 2026 · Remote",
   lede:
-    "Correctness used to be binary: run it twice, get the same answer. AI coding agents broke that assumption, and I moved toward the break rather than away from it. I design the evaluation environments that decide whether an agent actually did the job — and the hard part is not the agent, it is making a red run mean exactly one thing.",
+    "I build the tests that decide whether an AI agent **really did the job**. Normal software gives the same answer every time you run it. AI coding agents do not. The hard part is to make sure that a failed run means **only one thing**.",
   anatomy: [
-    { k: "Specification", v: "The task in prose, the way a ticket would arrive." },
-    { k: "Environment", v: "Dockerised, pinned, no network at solve time." },
-    { k: "Reference", v: "A known-good solution — the control on the verifier." },
-    { k: "Verifier", v: "Objective pass/fail on outcomes, never on the transcript." },
+    { k: "Specification", v: "The task in plain words, the way a work ticket would arrive." },
+    { k: "Environment", v: "A sealed Docker setup with fixed versions and **no internet** while the agent works." },
+    { k: "Reference", v: "A solution that is known to work. It checks that the test itself is right." },
+    { k: "Verifier", v: "A clear pass or fail based on the **result**, not on the steps the agent took." },
   ],
   link: { label: "How I test an agent", href: "/work/ai-agent-evaluation", arw: "→" },
 };
@@ -125,7 +125,7 @@ export const services = [
   {
     slug: "websites",
     name: "Website design and development",
-    line: "A fast, custom website for your business, designed and built by one person, so what you approve is what goes live.",
+    line: "A **fast, custom website** for your business. One person designs and builds it, so what you approve is what goes live.",
     deliverables: [
       "Custom design in Next.js and React",
       "Smooth animation that holds attention",
@@ -137,7 +137,7 @@ export const services = [
   {
     slug: "apps",
     name: "Web app development",
-    line: "Your complete product, from first idea to launch: the screens, the server, the database and the testing.",
+    line: "Your **complete product**, from first idea to launch. It includes the screens, the server, the database and the testing.",
     deliverables: [
       "React and Next.js front end",
       "Django or Node.js back end",
@@ -149,7 +149,7 @@ export const services = [
   {
     slug: "automation",
     name: "AI automation",
-    line: "I automate slow, repeated work such as research and reporting with AI agents, and check their results so you can rely on them.",
+    line: "I use AI agents to **automate slow, repeated work** such as research and reports. I check their results so you can rely on them.",
     deliverables: [
       "Custom AI agents for your process",
       "Automatic checks and retries",
@@ -161,7 +161,7 @@ export const services = [
   {
     slug: "rag",
     name: "AI chatbot for your documents (RAG)",
-    line: "A chatbot that answers questions from your own documents, shows where each answer came from, and does not guess.",
+    line: "A chatbot that **answers from your own documents**. It shows where each answer came from, and it does not guess.",
     deliverables: [
       "Set up to search your content",
       "Source shown with every answer",
@@ -173,7 +173,7 @@ export const services = [
   {
     slug: "aeo",
     name: "AI search optimisation (AEO)",
-    line: "Get your site ready to be found and quoted by ChatGPT, Claude, Perplexity and AI search.",
+    line: "Get your site ready to be **found and quoted** by ChatGPT, Claude, Perplexity and AI search.",
     deliverables: [
       "Structured data",
       "Access for AI crawlers",
@@ -185,7 +185,7 @@ export const services = [
   {
     slug: "security",
     name: "Application security audit",
-    line: "I test your app the way an attacker would, then give you a clear list of what to fix first.",
+    line: "I test your app **the way an attacker would**. Then I give you a clear list of what to fix first.",
     deliverables: [
       "Login and access control checks",
       "Tests for data leaks between users",
@@ -197,7 +197,7 @@ export const services = [
   {
     slug: "evaluation",
     name: "AI agent and LLM evaluation",
-    line: "Find out how often your AI feature fails, and where, before your customers do.",
+    line: "Find out **how often your AI feature fails**, and where, before your customers do.",
     deliverables: [
       "Repeatable test tasks",
       "Hard and unusual cases",
@@ -209,7 +209,7 @@ export const services = [
   {
     slug: "testing",
     name: "Test automation",
-    line: "Automated tests that catch broken features before every release, so you ship faster with less manual checking.",
+    line: "Automated tests that **catch broken features** before every release. You ship faster with less manual checking.",
     deliverables: [
       "Web, mobile and API testing",
       "Load testing",
@@ -232,31 +232,31 @@ export const servicesSection = {
 // -----------------------------------------------------------------------------
 export const method = {
   folio: "§ How I work",
-  intro: "You always know what is being built and how it is checked.",
+  intro: "You always know **what is being built** and **how it is checked**.",
   steps: [
     {
       no: "Step 01 · Agree",
       h: "Agree on the goal.",
-      p: "We decide what “done” means before I write code.",
+      p: "We decide what **“done”** means before I write code.",
       get: "A short written plan",
     },
     {
       no: "Step 02 · Build",
       h: "Build in small parts.",
-      p: "I use AI to move faster, one small part at a time.",
+      p: "I use AI to move faster, **one small part at a time**.",
       get: "A working version you can try early",
     },
     {
       no: "Step 03 · Check",
       h: "Test what must not fail.",
-      p: "I test the parts that matter most, such as payments and logins.",
+      p: "I test the parts that **matter most**, such as payments and logins.",
       get: "Proof that they work",
       example: { label: "Example: money rules in Squared Up", href: "/work/squared-up" },
     },
     {
       no: "Step 04 · Launch",
       h: "Go live and watch.",
-      p: "I put it live and watch for problems.",
+      p: "I put it live and **watch for problems**.",
       get: "A live product and a list of what comes next",
     },
   ],
@@ -306,15 +306,15 @@ export const caseStudies = [
       playStore: "https://play.google.com/store/apps/details?id=com.shway.Shway",
     },
     lede:
-      "Shway turns “we should do something this weekend” into a plan with people in it. I built it from the first commit with a small team that I headed, and took it to launch on iOS and Android.",
+      "Shway turns **“we should do something this weekend”** into a plan with people in it. I built it **from the first line of code** with a small team that I led, and took it to launch on **iOS and Android**.",
     problem: [
-      "I started from nothing: no codebase, no schema and no release process. I headed the engineers who built the app with me, decided how the system would fit together, supervised the work and wrote a large share of it myself. At launch the last mile was mine: reliability, performance, sign-in, analytics, store releases and production fixes.",
-      "Leading and building at once meant two jobs. One was to keep several people moving on one product without breaking the work of each other. The other was to be the person who answers when production does something strange.",
+      "I **started from nothing**: no code, no database design and no release process. I led the engineers who built the app with me. I decided how the parts would fit together, checked the work and **wrote a large share of it myself**. At launch the final steps were mine: reliability, speed, sign-in, analytics, store releases and fixes on the live app.",
+      "Leading and building at the same time meant **two jobs**. One was to keep several people moving on one product without breaking each other's work. The other was to be the person who answers when the live app does something strange.",
     ],
     approach: {
       p: [
-        "People sign in with a phone number, Google or Apple, then post plans with a venue, a time and a limit on places. Others find them in a swipe feed and ask to join. The host approves, a group chat opens, and a feedback and reputation loop follows the plan. A Pro subscription and one-off purchases earn the revenue. In total this is about 50 screens, about 150 API routes and more than 35 data models.",
-        "The app is a React Native client and a Django monolith, in two repositories. I chose a monolith on purpose. A small team needs one thing to deploy, one database to reason about and clear ownership inside the code. Seven Django apps give the boundaries. One ASGI process serves both HTTP and WebSockets, so real-time chat did not need a second service.",
+        "People sign in with a phone number, Google or Apple. They post plans with a **place, a time and a limit on seats**. Others find them in a swipe feed and ask to join. The host approves, a **group chat** opens, and feedback and ratings follow the plan. A Pro subscription and one-time purchases bring in the money. In total there are about **50 screens**, about **150 server endpoints** and more than **35 data models**.",
+        "The app has two parts: a **React Native** phone app and a **single Django server**. I chose one server on purpose. A small team needs one thing to deploy, one database to think about and clear ownership inside the code. **Seven Django modules** keep the areas separate. The same server process handles normal requests and live chat, so chat did not need a second service.",
       ],
       diagram: ` React Native app (iOS, Android)
    screens → Redux slices / context → typed API modules
@@ -336,43 +336,43 @@ export const caseStudies = [
       {
         n: "01",
         h: "Only a rejected session logs you out.",
-        p: "A failed profile load used to sign people out, whatever the cause. A restarting server would have pushed everyone who opened the app back to login. Now only a 401 does. Anything else keeps the session, says what happened, and retries on a backoff, on return to the app and on reconnect.",
+        p: "Before, a failed profile load **signed people out**, whatever the cause. A server restart would have sent everyone who opened the app back to the login screen. Now only a rejected session (error 401) does that. For any other failure, the app **keeps you signed in**, says what happened, and tries again.",
       },
       {
         n: "02",
         h: "Stop asking so often.",
-        p: "The app polled three endpoints every 15 seconds to decide which tabs needed a red dot, and those polls were about 95% of all requests. I replaced them with one endpoint, called when something has probably changed: a push arrives, a tab gains focus or the app returns. A 90-second backstop covers the rest. An idle open app now sends about 94% fewer requests, with no new WebSocket infrastructure.",
+        p: "The app asked the server **three questions every 15 seconds** to decide which tabs needed a red dot. These checks were about **95% of all requests**. I replaced them with one request, sent only when something has probably changed. That happens when a notification arrives, a tab opens or you return to the app. A check every 90 seconds covers the rest. An open but unused app now sends about **94% fewer requests**, with no new live connection system.",
       },
       {
         n: "03",
         h: "Count queries, then prove the output did not change.",
-        p: "I removed N+1 queries from the feed, the join request list, interests and the city page. On a copy of production data I compared old and new responses byte for byte, across 1,524 events for the join request list. A faster endpoint that returns something slightly different breaks apps that I cannot update.",
+        p: "I removed **repeated database queries** from the feed, the join request list, interests and the city page. On a copy of live data I compared old and new responses **byte for byte**, across **1,524 events** for the join request list. A faster response that is slightly different would break app versions that I cannot update.",
       },
       {
         n: "04",
         h: "Fix the photo before blaming the server.",
-        p: "Uploads were slow. Measurement showed that the image service took one to three seconds and the rest was a 3 to 10 MB camera original on a mobile network. The app now resizes to 1440px and shows progress. I also moved uploads direct to Cloudinary. My numbers said that this would not make them faster. I did it to keep photo traffic off a small web server.",
+        p: "Photo uploads were slow. I measured them. The image service took one to three seconds, and the rest was a **3 to 10 MB camera photo** on a mobile network. The app now **shrinks photos to 1440px** and shows progress. I also made uploads go straight to Cloudinary. My numbers said this would not make them faster. I did it to keep photo traffic off a small web server.",
       },
       {
         n: "05",
         h: "Login over WhatsApp.",
-        p: "SMS codes were expensive, so I moved phone login to the WhatsApp Cloud API and took on what the hosted provider used to do: expiry, attempt limits, per-IP limits, a daily cost cap, and a failed resend that does not cancel the code already delivered. People without WhatsApp are pointed to Google or Apple.",
+        p: "SMS codes were expensive, so I moved phone login to **WhatsApp**. This meant I had to build what the paid service did before. That includes code expiry, limits on attempts and per network address, and a daily cost limit. A failed resend does not cancel the code you already have. People without WhatsApp can use Google or Apple.",
       },
       {
         n: "06",
         h: "One phone number, one account.",
-        p: "Real people have two Google accounts and one number. Linking never overwrites a number or takes it from another account. It returns a conflict. A person matched to an existing account sees a masked email, so they know which account to prove. This came from watching someone in analytics fail the same step again and again.",
+        p: "Real people often have **two Google accounts and one phone number**. Linking never replaces a number or takes it from another account. It reports a **conflict** instead. If you match an existing account, you see a partly hidden email, so you know which account to prove. I found this by watching analytics, where someone failed the same step again and again.",
       },
     ],
     proof: {
-      p: "These are measured results. Changes in the app reach a person when they update it.",
+      p: "These are **measured results**. App changes reach people when they update the app.",
       bullets: [
-        "**Join requests screen:** database queries went from 2,012 to 143, and time to list from 3.2s to about 0.55s (135 requests, simulator).",
-        "**City page group list:** from 1,394ms to 63ms on a copy of production data, and the response from 61 KB to 3 KB.",
-        "**Idle badge traffic:** from 12 requests a minute for each open app to under 1.",
-        "**API response time:** 44ms median and 71ms at the 95th percentile (October 2026).",
-        "**Tests:** about 400 backend tests, Jest suites on the app, and scripted Maestro flows on a real Android phone and an iOS simulator.",
-        "**Watching production:** Sentry on the app and the API, and PostHog events across sign-up, plans, chat and purchases.",
+        "**Join requests screen:** database queries fell from **2,012 to 143**, and load time from **3.2s to about 0.55s** (135 requests, simulator).",
+        "**City page group list:** from **1,394ms to 63ms** on a copy of live data, and the response size from **61 KB to 3 KB**.",
+        "**Red dot checks:** from **12 requests a minute** for each open app to **under 1**.",
+        "**Server response time:** half of all requests finish in **44ms**, and 95% in **71ms** (October 2026).",
+        "**Tests:** about **400 server tests**, Jest tests for the app, and scripted Maestro tests on a real Android phone and an iOS simulator.",
+        "**Watching the live app:** Sentry for errors in the app and server, and PostHog to track sign-up, plans, chat and purchases.",
       ],
     },
     scope: null,
@@ -399,15 +399,15 @@ export const caseStudies = [
     ],
     links: { live: "https://wishcode-ai.vercel.app", repo: "https://github.com/raghavg27/wishcode" },
     lede:
-      "People post the apps that they want. Developers build them. The hard part is to let a visitor with no account write to a public site, and still trust what the site shows.",
+      "People post the apps that they want, and developers build them. The hard part is to let a visitor with **no account** write to a public site, and still **trust** what the site shows.",
     problem: [
-      "A person with an idea for an app has no good place to put it, and a developer who looks for something to build does not know what people want. A public list answers both, but only if it takes a few seconds to add to it.",
-      "A sign up form would stop most visitors. Without one, the same person can post again and again, vote many times or add spam. The site also shows links from developers that nobody has checked, so it needs a fair way to say which links work.",
+      "A person with an idea for an app has **no good place to put it**. A developer who wants something to build **does not know what people want**. A public list solves both, but only if adding to it takes a few seconds.",
+      "A sign up form would **stop most visitors**. Without one, the same person can post again and again, vote many times or add spam. The site also shows developer links that nobody has checked, so it needs a **fair way** to say which links work.",
     ],
     approach: {
       p: [
-        "A wish is one sentence of 20 to 200 characters. Each wish shows how many people want it, which developers build it and what they finish. Developers sign in with GitHub. Visitors do not sign in at all.",
-        "The browser sends every write to the Next.js server. The server checks who is asking and calls a database function. The function applies the rate limits and does the write, so the rules sit in one place.",
+        "A wish is **one sentence** of 20 to 200 characters. Each wish shows how many people want it, which developers are building it and what they finish. Developers sign in with GitHub. Visitors **do not sign in** at all.",
+        "The browser sends **every change** to the Next.js server. The server checks who is asking and runs a database function. The function applies the rate limits and saves the change, so **the rules sit in one place**.",
       ],
       diagram: `Browser
    │  Server Action (same-origin POST)
@@ -427,42 +427,42 @@ Postgres functions  (only the server can run them)
       {
         n: "01",
         h: "No account to make a wish.",
-        p: "The first write puts a random token in an `httpOnly` cookie. The database keeps only a SHA-256 hash of it. That is enough to allow one me-too for each device on each wish, and to know which visitor posted a wish. A visit that only reads gets no cookie.",
+        p: "The first time you post, the site puts a random token in an `httpOnly` cookie. The database keeps only a **scrambled copy** (a SHA-256 hash) of it. That is enough to allow **one me-too per device** on each wish, and to know which visitor posted a wish. If you only read, you get **no cookie**.",
       },
       {
         n: "02",
         h: "The browser never talks to the database.",
-        p: "Row-level security is on for the tables and there are no policies, so the public key can read and write nothing. Every write goes through functions that only the server can run, and every read goes through the server.",
+        p: "Database access rules are on for the tables, with **no permissions** granted. So the public key can **read and write nothing**. Every write goes through functions that only the server can run, and every read goes through the server.",
       },
       {
         n: "03",
         h: "Find duplicates by meaning.",
-        p: "Two people say the same wish in different words. A Supabase Edge Function turns the text into numbers with the gte-small model, and wishes with a similarity of 0.89 or more show before you post, 3 at most. You can add a me-too to one of them or post yours anyway. If the function fails, a text match takes over, because a suggestion must never block a post.",
+        p: "Two people often say the same wish in **different words**. A small AI model (gte-small) turns the text into numbers that capture its meaning. Before you post, you see up to **3 similar wishes** (similarity of 0.89 or more). You can add a me-too to one of them or post yours anyway. If this step fails, a simple text match takes over, because a suggestion must **never block a post**.",
       },
       {
         n: "04",
         h: "The people who asked decide if it works.",
-        p: "A link starts as unverified. The vote of the wisher decides. If the wisher does not vote, 3 votes from people who added a me-too decide. A link that is voted down is folded behind a warning.",
+        p: "A new link is marked **unverified**. The vote of the person who made the wish decides. If they do not vote, **3 votes** from people who added a me-too decide. A link that is voted down is hidden behind a warning.",
       },
       {
         n: "05",
         h: "A claim does not lock a wish.",
-        p: "Many developers can claim the same wish, claims do not expire and a developer can post a link without a claim. One person who claims and then stops cannot block the others.",
+        p: "**Many developers** can claim the same wish. Claims do not expire, and a developer can post a link without a claim. So one person who claims a wish and then stops **cannot block** the others.",
       },
       {
         n: "06",
         h: "The database keeps the counts.",
-        p: "Triggers update the me-too, claim and link counts and the status of each wish. The numbers stay correct when many writes arrive together, whatever code made the write.",
+        p: "The database itself updates the me-too, claim and link counts, and the status of each wish. The numbers **stay correct** even when many changes arrive at once, whatever code made them.",
       },
     ],
     proof: {
-      p: "Anyone can write to this site, so the checks are about abuse as much as about features.",
+      p: "Anyone can write to this site, so the checks cover **abuse** as much as features.",
       bullets: [
-        "**Unit tests** with Vitest cover validation, votes, sign in, email and the bot check.",
-        "**A SQL smoke test** runs against a scratch database and rolls back all that it did.",
-        "**Rate limits** apply to each device, network and developer. A device can post 2 wishes a day and a shared network 20.",
-        "**No stored IP addresses.** Rate limits use a salted hash that expires within one day.",
-        "**Watching production:** Sentry for errors and PostHog for product analytics.",
+        "**Unit tests** with Vitest cover input checks, votes, sign in, email and the bot check.",
+        "**A quick database test** runs against a test database and undoes everything it did.",
+        "**Rate limits** apply to each device, network and developer. A device can post **2 wishes a day** and a shared network **20**.",
+        "**No stored IP addresses.** Rate limits use a scrambled copy that expires within one day.",
+        "**Watching the live site:** Sentry for errors and PostHog for product analytics.",
       ],
     },
     scope: null,
@@ -494,27 +494,27 @@ Postgres functions  (only the server can run them)
     ],
     links: { live: null, repo: "https://github.com/raghavg27/squared-up" },
     lede:
-      "Splitwise got worse and it never understood UPI. Squared Up is the version I wanted. The interesting part is not the app — it is that the money math is a framework-free Python package, proved out before Django ever sees it.",
+      "Splitwise got worse, and it **never understood UPI**. Squared Up is the app I wanted. The most important part is the **money math**. It is a separate Python package that is tested on its own, before the web framework ever uses it.",
     problem: [
-      "Group expenses are a rounding problem wearing a social costume. ₹1,000 split three ways is not ₹333.33 each — it is 33,334 paise and 33,333 and 33,333, and whoever gets the spare paise has to be decided by a rule that gives the same answer every time or the balances quietly drift apart. Splitwise handles this and hides it.",
-      "What it does not handle is the settlement. In India the money moves over UPI, and every existing app stops at “you owe Aarav ₹412” and leaves the chase to WhatsApp. So the product bet is small — carry the split all the way to a payable intent — and the engineering bet is that the money core has to be provably right, because a payments app that is 99% right is a payments app people stop trusting.",
+      "Splitting a bill is really a **rounding problem**. ₹1,000 split three ways is not ₹333.33 each. It is 33,334 paise, 33,333 and 33,333. A fixed rule must decide who gets the spare paisa, or the balances **slowly drift apart**. Splitwise handles this and hides it.",
+      "What Splitwise does not handle is the **payment**. In India money moves over **UPI**. Other apps stop at “you owe Aarav ₹412” and leave you to chase it on WhatsApp. So the product idea is small: take the split all the way to a **ready-to-pay UPI request**. The engineering idea is that the money math must be **provably right**. People stop trusting a payments app that is only 99% right.",
     ],
     approach: {
       p: [
-        "`backend/domain/` is a plain Python package with no Django import anywhere in it. It takes numbers and returns numbers. Models, serialisers and views call into it and never re-derive a split themselves, so there is exactly one place in the system where money math happens — and exactly one place to test it.",
-        "Everything above that is an ordinary modular monolith: phone-OTP to JWT, group membership, expenses, balances, settlements. The frontend is a separate Vite app that talks to `/api/v1` and installs as a PWA. `docker compose up --build` brings up Postgres, Django behind gunicorn, and an nginx-served frontend in one command.",
+        "`backend/domain/` is a plain Python package that **does not depend on Django** at all. It takes numbers and returns numbers. The rest of the app asks it for every split and never does the math again. So money math happens in **exactly one place**, and there is exactly one place to test it.",
+        "Everything above it is a **normal single web app**: phone code login, groups, expenses, balances and payments. The screens are a separate app that installs on your phone from the browser. One command (`docker compose up --build`) starts the database, the server and the screens.",
       ],
       diagram: `frontend-monzo/    React · Vite · Tailwind · installable PWA
        │
        │  fetch /api/v1   (JWT bearer, Idempotency-Key)
        ▼
-backend/           Django + DRF — modular monolith
+backend/           Django + DRF - modular monolith
   core/            auth · directory · groups · expenses
                    balances · turn · settlements · AI entry
        │
        │  calls into, never re-implements
        ▼
-backend/domain/    pure Python — zero Django imports
+backend/domain/    pure Python - zero Django imports
   money.py         integer paise, no floats anywhere
   split.py         largest-remainder allocation
   balance.py       balances derived from the ledger
@@ -529,59 +529,59 @@ backend/domain/    pure Python — zero Django imports
     decisions: [
       {
         n: "01",
-        h: "Money is an integer, or it is a bug.",
-        p: "Every amount is paise, as an `int`, end to end: request body, domain, ORM column, response. No floats, no `Decimal`, no currency library. Rounding is not the database's problem or the serialiser's problem — it happens once, in `split.py`, by largest remainder: leftover paise go to the largest fractional remainders, ties broken `(frac DESC, user_id ASC)` so identical input always produces an identical allocation. `SUM(paid) = SUM(owed) = amount` is asserted before anything is persisted.",
+        h: "Money is a whole number, or it is a bug.",
+        p: "Every amount is stored as **whole paise**, everywhere: in the request, the math, the database and the response. There are **no decimal numbers** and no currency library. Rounding happens **only once**, in `split.py`. Spare paise go to the people with the largest leftover fraction, and ties follow a fixed order. So the same input **always gives the same result**. The app checks that total paid equals total owed **before it saves anything**.",
       },
       {
         n: "02",
         h: "Balances are derived, never stored.",
-        p: "There is no `balance` column to drift out of sync. Balances are computed from the expense ledger on read, and debt simplification runs on top of that. It costs a query and it removes a whole class of bug — the one where a half-failed write leaves two people disagreeing about what they owe and no way to tell which of them is right.",
+        p: "There is **no saved balance** that can fall out of step. Balances are worked out from the list of expenses each time you look, and then debts are simplified. This costs one database query. It removes a whole type of bug, where a half-saved change leaves two people disagreeing about what they owe.",
       },
       {
         n: "03",
         h: "The server never touches the money.",
-        p: "Settlement builds a `upi://pay?…` intent and hands it to the phone. The user pays in their own UPI app, comes back, and confirms; the counterparty confirms or disputes. Squared Up is a ledger with a deep link, not a payment processor — which is the difference between shipping this and needing a licence to ship it. Manual settlement is the fallback when someone has no VPA on file.",
+        p: "To settle up, the app builds a UPI payment link and **hands it to your phone**. You pay in your own UPI app, come back and confirm. The other person confirms or disputes. Squared Up **records** payments and does not process them, so it does not need a payments licence. If someone has no UPI ID saved, you can record the payment by hand.",
       },
       {
         n: "04",
         h: "Outsiders get 404, not 403.",
-        p: "Every group-scoped read and write requires active membership, and a non-member gets 404 rather than 403 so group ids cannot be found by enumeration. Expenses are visible to their group; personal ones only to the creator and participants. A settlement can only be confirmed or disputed by the two parties in it. `GET /users` returns only people you already know. The whole matrix is pinned in `tests/test_authz.py` rather than living in a reviewer's memory.",
+        p: "Only **active members** can read or change a group. Others get **“not found” (404)** instead of “not allowed”, so nobody can discover which groups exist. Group expenses are visible to the group. Personal ones are visible only to the creator and the people in them. Only the two people in a payment can confirm or dispute it. You can only search for people you already know. All these rules are **written as tests** in `tests/test_authz.py`.",
       },
       {
         n: "05",
-        h: "Idempotency keys on every mutation.",
-        p: "Mobile networks retry, and a retried “add expense” must not create a second expense. An `Idempotency-Key` header on mutating requests means a replay returns the stored response and creates nothing new. That is invariant I9, and it is a test rather than an assumption.",
+        h: "Safe retries on every change.",
+        p: "Mobile networks often **send the same request twice**. A repeated “add expense” must **not create a second expense**. Each change carries a unique key, so a repeat returns the first answer and creates nothing new. A test proves this.",
       },
       {
         n: "06",
-        h: "Invited placeholders and real accounts are the same user.",
-        p: "Invites are by phone number, normalised to E.164 and deduped, so the placeholder you invited last month and the account that later signs in with that number resolve to one identity. Get this wrong and balances fork silently — the worst failure mode a splitting app has, because nobody notices until settlement.",
+        h: "An invite and the later account are the same person.",
+        p: "You invite people by **phone number**, written in one standard format. So the person you invited last month and the account that later signs in with that number are **one identity**. If this goes wrong, balances split in two without anyone noticing until it is time to pay.",
       },
     ],
     proof: {
-      p: "This is the part I would want to read first if I were reviewing someone else's payments code.",
+      p: "If I were reviewing someone else's payments code, **this is what I would read first**.",
       bullets: [
-        "**Spec vectors.** The Core Domain Specification carries a §14 table of worked examples. Every one is a passing test in `tests/test_vectors.py`, so the spec and the code cannot disagree quietly.",
-        "**Hypothesis property tests.** `tests/test_property.py` generates arbitrary amounts and participant sets and asserts what must hold for all of them: the allocation sums to the total, nobody is allocated negative paise, and re-running an allocation is stable.",
-        "**Invariants I1–I9** are enforced in `core/services.py` and asserted **before** persist, not audited afterwards.",
-        "**The authorization matrix is a test file** — `tests/test_authz.py` — not a convention that erodes.",
-        "**The domain tests need no database.** `pytest tests/test_vectors.py tests/test_property.py` runs in about a second against pure functions, which is why nobody is ever tempted to skip them.",
-        "**The API tests do use Postgres**, and they cover authz, membership, itemisation, categories, export, insights and hardening as separate suites rather than one god-file.",
+        "**Worked examples.** The written rules include a table of examples. **Every example is a passing test**, so the document and the code cannot quietly disagree.",
+        "**Random input tests.** A tool called Hypothesis makes up many amounts and groups of people. It checks that the shares always add up to the total, nobody gets a negative amount, and the same input gives the same result.",
+        "**Nine safety rules** are checked **before** anything is saved, not afterwards.",
+        "**The access rules are a test file** (`tests/test_authz.py`), so they cannot slowly be forgotten.",
+        "**The money tests need no database.** They run in about a second, so nobody is tempted to skip them.",
+        "**The server tests do use a real database.** Access, groups, itemised bills, categories, export, insights and security each have their own test set.",
       ],
     },
     scope: {
       built: [
-        "Phone-OTP → JWT auth, registration and onboarding",
-        "All five split types, multiple payers, expense create / edit / delete",
-        "Balances, debt simplification and “Turn to Pay” fairness rotation",
-        "UPI settle with confirm-after-pay and manual fallback",
-        "Friends, group membership, activity feed, natural-language entry and auto-categorise",
-        "Offline-ready PWA across 10+ screens, Dockerised deployment",
+        "Phone code login, sign-up and first-time setup",
+        "All five ways to split, more than one payer, and add, edit or delete expenses",
+        "Balances, simpler debts and a fair “Turn to Pay” order",
+        "UPI payment with confirmation after you pay, or record it by hand",
+        "Friends, groups, activity feed, typing an expense in plain words and automatic categories",
+        "Works offline, installs on your phone, more than 10 screens, ready to deploy with Docker",
       ],
       deferred: [
-        "Real SMS and Google/Apple OAuth — the seams exist (`core/sms.py`, stub buttons); a Twilio provider is already wired behind an env var",
-        "Splitwise import, FX conversion, realtime WebSocket sync",
-        "Hindi i18n strings, receipt OCR, bank linking, native apps",
+        "Real SMS and Google or Apple login. The code is ready for them, and Twilio can be switched on with a setting.",
+        "Import from Splitwise, currency exchange and live updates between phones",
+        "Hindi language, receipt scanning, bank linking and native apps",
       ],
     },
     shot: null,
@@ -606,15 +606,15 @@ backend/domain/    pure Python — zero Django imports
     ],
     links: { live: "https://report-git-issue.vercel.app", repo: "https://github.com/raghavg27/gitissue" },
     lede:
-      "A tester finds a bug on a phone and has to type a long report on a small keyboard. GitIssue lets them say it, then writes the issue the way that the repository asks for it.",
+      "A tester finds a bug on a phone and has to type a long report on a tiny keyboard. GitIssue lets them **just say it**. Then it writes the issue **the way the project asks for it**.",
     problem: [
-      "Good bug reports take effort. They need steps, the screen, the device and the format that the maintainers want. On a phone, many of these are left out, and the same bug is often reported twice.",
-      "A model can write a tidy report from a few spoken words, but it can also invent a screen that does not exist. A report that looks sure and is wrong costs a developer more time than a short honest one.",
+      "Good bug reports **take effort**. They need steps, the screen, the device and the format the project owners want. On a phone, many of these get left out, and the same bug is often **reported twice**.",
+      "An AI can write a tidy report from a few spoken words, but it can also **invent a screen** that does not exist. A report that sounds sure and is wrong **costs a developer more time** than a short honest one.",
     ],
     approach: {
       p: [
-        "You paste a repository link, or change `github.com` in the address of the page to the GitIssue address. You say or type what went wrong. You sign in with GitHub only when you want the draft.",
-        "The analyze step reads the issue templates, the contributing rules, the matching screen files and the recent issues, and searches for duplicates at the same time. One AI call then ranks the duplicates and writes the draft. You read it, change it and post it.",
+        "You paste a project link, or change `github.com` in the page address to the GitIssue address. You **say or type** what went wrong. You sign in with GitHub only when you want the draft.",
+        "The app reads the issue templates, the project rules, the matching screen files and recent issues. It looks for **duplicates** at the same time. One AI call then ranks the duplicates and **writes the draft**. You read it, change it and post it.",
       ],
       diagram: `Spoken or typed report
    │
@@ -637,43 +637,43 @@ Preview             edit, or ask for a change
       {
         n: "01",
         h: "Screen names are checked against the code.",
-        p: "The model is told to use only names from the scanned code. The draft lists the screen names that it used, and a name stays in that list only if it appears in that code. Labels follow the same rule: only a label that the template or recent issues already use is kept.",
+        p: "The AI is told to use only names **found in the code**. The draft lists the screen names it used, and a name stays in that list only if it appears in the code. Labels follow the same rule: only labels already used by the template or recent issues are kept.",
       },
       {
         n: "02",
         h: "Look for the bug before you report it again.",
-        p: "Open and closed issues are searched first. For an open match you add your findings as a comment. For a closed match you reopen it if you have triage access or you opened it. If not, you comment or file a new issue marked as a possible regression.",
+        p: "The app searches **open and closed issues** first. For an open match you add your findings as a comment. For a closed match you can reopen it if you have permission or you opened it. If not, you comment or file a new issue marked as a possible return of the old bug.",
       },
       {
         n: "03",
         h: "One place writes to GitHub.",
-        p: "Only `/api/post` creates, comments or reopens, and the app calls it only after you tap Post. The issue carries your name, so you have the last word.",
+        p: "Only one part of the app (`/api/post`) can create, comment or reopen. It runs **only after you tap Post**. The issue carries your name, so **you have the last word**.",
       },
       {
         n: "04",
-        h: "A failed AI does not lose the report.",
-        p: "Groq writes the draft first and Gemini is the backup, with a limit of 20 seconds for each call. If both fail, the draft holds the template of the repository and your own words, and you can edit and post it.",
+        h: "If the AI fails, you do not lose the report.",
+        p: "One AI service (Groq) writes the draft, and a second (Gemini) is the **backup**. Each call has a limit of 20 seconds. If both fail, the draft holds the project template and **your own words**, and you can edit and post it.",
       },
       {
         n: "05",
         h: "Protect the GitHub token.",
-        p: "The token is encrypted with AES-256-GCM before it is stored. It sits in a table that only the server can read.",
+        p: "Your GitHub access key is **encrypted** (AES-256-GCM) before it is saved. It sits in a table that only the server can read.",
       },
       {
         n: "06",
         h: "Ask for sign in late.",
-        p: "You can open a repository and describe the bug first. The app asks for GitHub access only when it needs it, and your draft stays in the browser through the sign in.",
+        p: "You can open a project and describe the bug **first**. The app asks for GitHub access only when it needs it, and your draft stays in the browser while you sign in.",
       },
     ],
     proof: {
-      p: "The app posts under the name of a real person, so each step before the post is tested.",
+      p: "The app posts under **a real person's name**, so every step before posting is tested.",
       bullets: [
         "**Unit tests** cover the draft rules, duplicate choices, templates, encryption and rate limits.",
-        "**Database tests** run the migrations and check them.",
-        "**End-to-end tests** with Playwright cover accessibility, security and use without JavaScript.",
-        "**CI on every push** runs lint, type check, unit tests, build and end-to-end tests.",
-        "**A Lighthouse budget** for speed is checked with one command.",
-        "**Rate limit keys are hashes**, so no raw IP address or user ID is stored in that table.",
+        "**Database tests** apply each database change and check it.",
+        "**Full journey tests** with Playwright cover accessibility, security and use without JavaScript.",
+        "**Automatic checks on every code change** run code checks, tests and a build.",
+        "**A speed limit** for the pages is checked with one command.",
+        "**Rate limit records are scrambled**, so no plain IP address or user ID is stored there.",
       ],
     },
     scope: null,
@@ -699,52 +699,52 @@ Preview             edit, or ask for a change
     ],
     links: { live: "https://steno-ai.vercel.app", repo: "https://github.com/raghavg27/steno" },
     lede:
-      "A product, not a repository. Steno is a writing standard that stops AI prose announcing itself — sold as a one-time purchase, with the rules, the copy, the brand, the landing page and the payment flow all built by the person who wrote the rules.",
+      "Steno is a writing guide that stops AI text from **sounding like AI**. It is a **real product** with a one-time price. I wrote the rules and also built the copy, the brand, the website and the payment steps.",
     problem: [
-      "Everyone can tell when something was written by a language model and almost nobody can say why. It is not grammar. It is inflated openers, the rule of three, participial padding, uniform sentence rhythm, em dashes at twice human density — a dozen habits the model reaches for when it has nothing specific to say.",
-      "The advice that exists is vague: “write naturally”, “add personality”. Steno names twelve families of tells and gives each one a concrete substitution, so the fix is mechanical rather than a matter of taste you either have or do not.",
+      "Most people can tell when an AI wrote something, but **few can say why**. It is not the grammar. It is habits such as grand openings, lists of three, padded phrases, sentences that all sound alike and too many long dashes. An AI falls back on them when it has **nothing specific to say**.",
+      "The usual advice is vague, such as “write naturally” or “add personality”. Steno names **twelve groups of warning signs** and gives each one a **clear replacement**. So you fix them by following steps, not by having good taste.",
     ],
     approach: {
       p: [
-        "Two artifacts. An instruction layer that sits in custom instructions, project instructions or a system prompt, so the model writes clean text from the start instead of you fixing it afterwards — shipped in four versions for ChatGPT, Claude projects and styles, a short variant for character limits, and a per-message variant for any chat. And a skills file that runs as an editing pass over text you already have, in the Claude Skills format, working as a plain prompt if you do not use skills.",
+        "You get **two things**. The first is a set of instructions you add to your AI tool, so it **writes clean text from the start**. It comes in four versions: ChatGPT, Claude projects and styles, a short one for character limits, and one to paste into any chat. The second is a skill file that **edits text you already have**. It works with Claude Skills, or as a plain prompt.",
       ],
       diagram: null,
     },
     decisions: [
       {
         n: "01",
-        h: "Two hard constraints hold the whole thing together.",
-        p: "Nothing invented, nothing dropped. An edit changes how the prose reads, never what it says. That single rule is what makes the standard safe to run over someone else's copy, and it is why the editing pass returns text unchanged when the text is already clean instead of finding something to do.",
+        h: "Two rules that never bend.",
+        p: "**Nothing is invented and nothing is dropped.** An edit changes how the text reads, never what it says. This rule makes it safe to use on someone else's writing. If the text is already clean, Steno **leaves it alone**.",
       },
       {
         n: "02",
-        h: "Tiered rules, not a flat checklist.",
-        p: "Fixing em-dash density in a paragraph that has no stance is polish applied to a broken thing. The tiers force structure and stance first and leave cosmetic tells last, so the pass cannot produce prose that is locally clean and globally empty.",
+        h: "Rules in order of importance.",
+        p: "Fixing punctuation in a paragraph with **no point of view** only polishes something broken. So structure and point of view are fixed **first**, and small surface habits **last**.",
       },
       {
         n: "03",
-        h: "No claim about beating detectors.",
-        p: "Detector scores move and none of them publish their method, so any promise about them is a promise you cannot keep. Steno targets the part a writer can actually control — the patterns that make a human reader stop and think a bot wrote this. Refusing the easy marketing claim is the reason the honest one is worth something.",
+        h: "No promise to beat AI detectors.",
+        p: "AI detector scores keep changing, and none of them explain their method. Any promise about them **cannot be kept**. Steno works on what a writer **can control**: the habits that make a reader think a bot wrote this.",
       },
       {
         n: "04",
         h: "No app, no login, no subscription.",
-        p: "The product is text. Payment runs through Buy Me a Coffee — card or UPI — files unlock on the page as soon as it clears, and a copy goes to email. Wrapping an account system around it would have added a database, a support surface and a churn problem, for no benefit to anyone buying it.",
+        p: "The product is **just text**. You pay once through Buy Me a Coffee, by card or UPI. The files **unlock right away**, and a copy goes to your email. An account system would have added a database, support work and cancellations, with no benefit to buyers.",
       },
       {
         n: "05",
         h: "The site is written in the standard it sells.",
-        p: "Three long-form guide pages double as the SEO surface and as the proof. If the copy read like AI output, the product would be its own counter-example — which is a useful kind of pressure to put on your own landing page.",
+        p: "Three long guide pages help people find the site in search, and they **prove the product works**. If the copy sounded like AI, the product would disprove itself.",
       },
     ],
     proof: {
-      p: "The demonstration is the landing page, and it is falsifiable in one click.",
+      p: "The proof is on the home page, and you can **check it in one click**.",
       bullets: [
-        "**A live before/after the visitor can toggle.** On the full sample: 11 tells found, 118 words became 51, every claim kept.",
-        "**Hand-written HTML and CSS**, no build step and no dependencies — original SVG logo mark rendered out to a full favicon and app-icon set.",
-        "**Structured data for Product, FAQ, Article and breadcrumbs**, plus a sitemap and crawl rules that admit assistant bots.",
-        "**The Open Graph card is generated from source HTML** rather than hand-edited in an image tool, so it regenerates instead of drifting.",
-        "**Deployed on Vercel** with clean URLs, an explicit cache policy and security headers.",
+        "**A before and after switch** you can try. On the full sample, Steno found **11 warning signs** and cut **118 words to 51**, with every claim kept.",
+        "**HTML and CSS written by hand**, with no extra tools. It has an original logo and a full set of browser and app icons.",
+        "**Search engine details** for the product, questions, articles and page paths, plus a site map and rules that let AI bots read the site.",
+        "**The social sharing image is made from code**, so it can be rebuilt and does not fall out of date.",
+        "**Hosted on Vercel** with clean web addresses, clear caching rules and security settings.",
       ],
     },
     scope: null,
@@ -770,15 +770,15 @@ Preview             edit, or ask for a change
     ],
     links: { live: null, repo: "https://github.com/raghavg27/equity-crew" },
     lede:
-      "An LLM that says “BUY” is worthless. An LLM that says BUY at 0.78 confidence, with a 12-month target, two named reasons and two named risks — and gets retried when it fails to produce them — is at least something you can argue with.",
+      "An AI that only says “BUY” is **worth nothing**. One that says BUY with **78% confidence**, a 12-month target price, two reasons and two risks is something you can **argue with**. If it leaves any of these out, it has to try again.",
     problem: [
-      "Every “AI stock analyst” demo is one prompt over a price feed. The output is fluent and unfalsifiable: no sources, no structure, no way to separate a well-supported answer from a confident invention. That is a test-design problem before it is a modelling problem — if the output has no schema, there is nothing to assert against.",
-      "So Equity Crew was built backwards from the assertion. Decide what a defensible recommendation must contain, make that a type, put a guardrail in front of the type, and only then work out which agents have to exist to fill it in.",
+      "Most “AI stock analyst” demos are **one question** about price data. The answer reads well but you **cannot check it**. There are no sources and no fixed shape, so you cannot tell a good answer from a made-up one. This is a testing problem first. If the output has no fixed shape, there is **nothing to test**.",
+      "So I built Equity Crew **backwards from the test**. First I decided what a good recommendation must contain. Then I made that a fixed format with a check in front of it. Only then did I decide which agents were needed to fill it in.",
     ],
     approach: {
       p: [
-        "Four independent crews run concurrently in a `ThreadPoolExecutor` — fundamentals, news, technicals, peers. Each writes a markdown artifact. A synthesis agent then reads all four, and an advisor agent turns the synthesis into a structured recommendation that has to survive a guardrail before anything downstream sees it.",
-        "At the end of every run the system reports what parallelism actually bought — phase 1 wall-clock against an estimated sequential baseline — rather than claiming a number once in a README and never measuring it again.",
+        "**Four agents work at the same time** on company numbers, news, price trends and similar companies. Each writes a short report. A fifth agent **combines** all four. A sixth turns that into a **recommendation**, which must pass a check before anything else can use it.",
+        "After every run, the system **reports how much time** working in parallel saved. It does not just claim a number once and never check it again.",
       ],
       diagram: `                 CLI  ·  main.py --stock SYRMA.NS
                           │
@@ -786,7 +786,7 @@ Preview             edit, or ask for a change
                  env vars · symbol format · live API reachability
                           │
    ╔══════════════════════▼══════════════════════════════╗
-   ║   PHASE 1 — four crews, ThreadPoolExecutor(4)       ║
+   ║   PHASE 1 - four crews, ThreadPoolExecutor(4)       ║
    ╚══╤═══════════╤════════════╤════════════╤════════════╝
       │           │            │            │
  ┌────▼────┐ ┌────▼────┐ ┌─────▼─────┐ ┌────▼─────────┐
@@ -798,7 +798,7 @@ Preview             edit, or ask for a change
       └────────────┴────────────┴────────────┘
                           │
    ╔══════════════════════▼══════════════════════════════╗
-   ║   PHASE 2 — sequential                              ║
+   ║   PHASE 2 - sequential                              ║
    ╚══════════════════════╤══════════════════════════════╝
                           │
               analyst   ·  no tools by design
@@ -818,43 +818,43 @@ Preview             edit, or ask for a change
     decisions: [
       {
         n: "01",
-        h: "The output schema came before the agents.",
-        p: "`InvestmentRecommendation` is a Pydantic model: a `Literal[\"BUY\",\"HOLD\",\"SELL\"]`, a confidence bounded to 0–1, a target and current price, at least two reasons and at least one risk. A guardrail function returns `(False, message)` when any of that is missing, and CrewAI re-runs the task with the message as feedback. The model does not get to decide what a complete answer looks like.",
+        h: "I designed the answer before the agents.",
+        p: "The answer has a **fixed format** (`InvestmentRecommendation`). It needs **BUY, HOLD or SELL**, a confidence from 0 to 1, a target price and a current price, at least **two reasons** and at least **one risk**. If anything is missing, the agent gets the error message and **tries again**. The AI does not get to decide what a complete answer looks like.",
       },
       {
         n: "02",
-        h: "The synthesiser is given no tools, deliberately.",
-        p: "The `analyst` agent has zero tools. It cannot go back and re-fetch; it has to reason from the structured phase-1 context it was handed. That keeps the synthesis step reproducible from its inputs, and it stops the agent papering over a gap in the data by quietly pulling more of it — which is exactly the behaviour that makes an agent's output impossible to review.",
+        h: "The agent that combines the reports has no tools, on purpose.",
+        p: "The `analyst` agent **cannot fetch anything**. It must reason from the four reports it was given. So the same inputs lead to a result you can check. It also **cannot hide a gap** in the data by quietly fetching more.",
       },
       {
         n: "03",
         h: "Technical indicators written from scratch.",
-        p: "RSI, MACD, Bollinger bands, the 50/200 SMA cross and volume ratio are about forty lines of vectorised pandas rather than a TA library. One dependency fewer, and every number in the report traces to arithmetic that lives in this repo and is unit-tested directly in `tests/test_tools.py`. A borrowed indicator you cannot assert on is a number you are trusting for no reason.",
+        p: "The price trend measures (such as RSI and MACD) are about **40 lines of my own code**, not an outside library. Every number in the report comes from math in this project, and **tests check it directly**. A number you cannot test is a number you trust for no reason.",
       },
       {
         n: "04",
-        h: "Peers are chosen at runtime, not hardcoded.",
-        p: "The sector analyst uses the model's own market knowledge to name four or five comparables, then pulls a compact valuation snapshot for each. No peer map to go stale, and it works for any ticker on any exchange — which matters when the same tool has to handle an NSE small-cap and a US mega-cap.",
+        h: "Similar companies are picked fresh each time.",
+        p: "An agent uses what the AI knows about the market to name **four or five similar companies**, then gets their key numbers. There is **no fixed list** to go out of date, and it works for any stock on any exchange.",
       },
       {
         n: "05",
-        h: "Failures are told to the operator, not the log.",
-        p: "401s, 429s, agent timeouts and interrupts are caught and converted into a message that names the cause and the fix, with the traceback kept to the log file. `python main.py --validate` is the preflight: it checks credentials and live API reachability before a run spends twenty minutes and a token budget on something that was going to fail authentication at minute one.",
+        h: "Errors are explained to the user.",
+        p: "Login errors, rate limits, timeouts and stops become **plain messages** that say the cause and the fix. The technical details go to a log file. `python main.py --validate` checks your keys and connections **before** a run spends twenty minutes and money on something that was going to fail.",
       },
       {
         n: "06",
-        h: "Retry logic is fifteen lines, not a dependency.",
-        p: "`_with_retry` wraps every yfinance call with exponential backoff — 1.5s, 3s, 6s — and every tool follows the same shape: validate input, retry, return structured JSON, or return a descriptive error string the agent can actually reason about. Agents recover from a legible error; they flail on a stack trace.",
+        h: "Retrying takes fifteen lines of code.",
+        p: "Every call for market data **retries after 1.5s, 3s and 6s**. Every tool checks its input, retries, and then returns clean data or a **clear error message**. An agent can recover from a clear error, but not from a wall of code.",
       },
     ],
     proof: {
-      p: "The agents are the interesting part and the tests are the part that makes them reviewable.",
+      p: "The agents are the interesting part. The **tests** are what let you check them.",
       bullets: [
-        "**`tests/test_tools.py`** asserts the RSI, MACD and Bollinger arithmetic against known series, with yfinance mocked — the maths is under test, not the network.",
-        "**`tests/test_tasks.py`** tests the schema and the guardrail itself: a confidence of 1.4, a single reason and an empty risks list all have to be rejected.",
-        "**`tests/test_validators.py`** covers symbol format, env-var presence and API resolution.",
-        "**GitHub Actions** runs the suite on Python 3.11 and 3.12 on every push.",
-        "**The guardrail is the runtime assertion.** Validation is not a test that runs in CI and then trusts production — it is in the path of every single recommendation the system emits.",
+        "**`tests/test_tools.py`** checks the price trend math against known data, without using the internet.",
+        "**`tests/test_tasks.py`** checks that bad answers are rejected, such as a confidence of 1.4, only one reason or no risks.",
+        "**`tests/test_validators.py`** checks the stock symbol format, the settings and the connections.",
+        "**GitHub Actions** runs the tests on Python 3.11 and 3.12 on every code change.",
+        "**The check runs live.** It is not only a test during development. **Every recommendation** must pass it.",
       ],
     },
     scope: null,
@@ -864,7 +864,7 @@ Preview             edit, or ask for a change
       h: 1589,
       portrait: true,
       alt: "Page one of a generated equity research report for SYRMA.NS, showing a green BUY recommendation badge, 78% confidence, current price and 12-month target, key reasons and key risks side by side, and a key financial metrics grid.",
-      cap: "Page 1 of 15 from a generated run — SYRMA.NS, 01 May 2026. The badge, the confidence, the target and the reasons/risks columns are the guardrailed schema, rendered.",
+      cap: "Page 1 of 15 from a real run (SYRMA.NS, 01 May 2026). The label, confidence, target, reasons and risks come straight from the fixed answer format.",
     },
   },
 
@@ -886,15 +886,15 @@ Preview             edit, or ask for a change
     ],
     links: { live: null, repo: "https://github.com/raghavg27/git-guide" },
     lede:
-      "A documentation assistant that would rather say nothing than guess. Every answer is retrieved from GitLab's own docs, cited back to a source URL, and refused outright when retrieval cannot clear a relevance floor.",
+      "A help assistant that would **rather say nothing than guess**. Every answer comes from GitLab's own documents and **links to its source**. If it cannot find good enough text, it **refuses to answer**.",
     problem: [
-      "Docs chatbots fail in one specific way: they answer. Ask about a feature that was removed two releases ago and a naive RAG pipeline finds something adjacent, and the model stitches it into fluent prose. The failure is silent — plausible, well-formatted, wrong, and indistinguishable from a good answer unless you already knew the answer, in which case you did not need to ask.",
-      "So the design target was never “answer more questions”. It was “make the failure loud”: ground every claim, cite every source, and drop weak retrieval before the writer ever sees it.",
+      "Chatbots for documents fail in one way: **they always answer**. Ask about a feature removed two versions ago, and a simple system finds something close and turns it into smooth text. The mistake is **silent**. It looks right, and you can only spot it if you already know the answer.",
+      "So the goal was never “answer more questions”. It was **“make failure easy to see”**. Back every claim, show every source, and drop weak matches before the answer is written.",
     ],
     approach: {
       p: [
-        "Ingestion is a one-time phase — sparse-checkout the GitLab docs, chunk them header-aware, embed locally, persist to ChromaDB. Runtime is two CrewAI agents behind a router: a retriever with four search tools, and a synthesiser whose only job is to write from what it was given and cite it.",
-        "The router is the cheap trick that pays for itself. Short or ambiguous queries go through the full pipeline; everything else skips straight to retrieval.",
+        "**Setup runs once.** It downloads the GitLab documents, cuts them into small pieces and saves them in a local search database. When you ask a question, **one agent finds** the matching pieces and **a second agent writes** the answer from them, with sources.",
+        "A simple **router** saves time. Short or unclear questions get extra processing first. Clear questions go **straight to search**.",
       ],
       diagram: `User query
    │
@@ -923,37 +923,37 @@ Cited answer + source URLs + route pill + response time`,
     decisions: [
       {
         n: "01",
-        h: "A relevance floor instead of a validator agent.",
-        p: "The obvious design adds an LLM validator to judge whether the retrieved chunks support an answer. That costs five to eight seconds and adds another call that can itself hallucinate. Instead, chunks below 0.40 cosine relevance are dropped before the synthesiser ever sees them — a threshold, not an opinion. Answer quality held; the latency did not come back.",
+        h: "A minimum score instead of a checking agent.",
+        p: "The obvious design adds another AI to judge whether the text found supports an answer. That costs **five to eight seconds**, and that AI can also make things up. Instead, any piece that scores **below 0.40** for relevance is dropped. It is a fixed rule, not an opinion. Answer quality stayed the same without the delay.",
       },
       {
         n: "02",
-        h: "Route around the pipeline when it is not needed.",
-        p: "A clear, well-formed question does not need intent classification and query rewriting; running them anyway is latency spent to reformulate something that was already fine. The router sends short or ambiguous queries through the full pipeline and everything else straight to retrieval, taking 30–50% off average latency.",
+        h: "Skip steps that are not needed.",
+        p: "A clear question does not need to be classified or rewritten. The router gives extra steps only to short or unclear questions. This cut average waiting time by **30 to 50%**.",
       },
       {
         n: "03",
-        h: "The two pre-processing steps do not depend on each other.",
-        p: "Intent classification and query rewriting are independent, so they run under `asyncio.gather()` instead of one after the other. Pre-processing went from roughly eight seconds to four. Cheap, and only visible if you look at what the steps actually need from one another.",
+        h: "Run two steps at the same time.",
+        p: "Working out the intent and rewriting the question **do not depend on each other**, so they run together. This step fell from about **eight seconds to four**.",
       },
       {
         n: "04",
-        h: "Asymmetric embeddings, used asymmetrically.",
-        p: "`BAAI/bge-small-en-v1.5` is trained with a query prefix — `Represent this sentence for searching relevant passages:` — that goes on the query and *not* on the documents. Getting that backwards costs retrieval accuracy and produces no error, no warning and no obvious symptom. It is exactly the kind of defect that only shows up if you read the model card instead of the quickstart.",
+        h: "Use the search model the way it was trained.",
+        p: "The search model (`BAAI/bge-small-en-v1.5`) expects a short phrase in front of **questions only**, not documents. Getting this wrong makes search worse, with **no error or warning**. You only learn this by reading the model's notes, not the quick start guide.",
       },
       {
         n: "05",
-        h: "Local embeddings and a free-tier LLM, so it stays up.",
-        p: "Embeddings run on CPU and cache to disk, ChromaDB is a local persistent client, and the LLM is OpenRouter's free tier behind LiteLLM with three retries. Total operating cost is $0.00 — which is the reason this is a project you can still run today rather than a demo I took down when the bill arrived.",
+        h: "Free to run, so it stays online.",
+        p: "Search runs on an ordinary computer, the database is local, and the AI model is on **OpenRouter's free plan**, with three retries. The total running cost is **$0.00**. That is why you can still use this project today.",
       },
     ],
     proof: {
-      p: "Grounding is not a claim in the README here; it is visible in the interface on every answer.",
+      p: "You can **see the sources** on the screen with every answer.",
       bullets: [
-        "**Source chips on every answer**, linking back to the GitLab doc the claim came from. A claim without a citation is a defect you can see.",
-        "**The relevance floor is the assertion.** If nothing clears 0.40, there is nothing to write from, and refusing is the correct behaviour rather than a bug to route around.",
-        "**The synthesiser is instructed to flag deprecated features** and to never extrapolate past the retrieved chunks — the two failure modes that make a docs bot actively harmful.",
-        "**Route and response time are surfaced per answer**, so a mis-routed or slow query is observable instead of something you infer from feel.",
+        "**Source links on every answer** take you to the GitLab page. A claim without a source is a problem you can see.",
+        "**The minimum score is the safety check.** If nothing scores 0.40, there is nothing to write from, and refusing is the right thing to do.",
+        "**The writing agent is told** to point out old features and never to go beyond the text it found.",
+        "**The path and time are shown** for each answer, so you can see a slow or misdirected question.",
       ],
     },
     scope: null,
@@ -962,7 +962,7 @@ Cited answer + source URLs + route pill + response time`,
       w: 1600,
       h: 866,
       alt: "The Git Guide Streamlit interface: a dark sidebar showing the pipeline diagram from user query through smart router, retriever and synthesiser to a cited answer, alongside a chat panel answering a question about caching npm dependencies in GitLab CI.",
-      cap: "The Streamlit UI. The sidebar carries the live pipeline; the chat carries source chips, the route the query took, and the time it took.",
+      cap: "The app screen. The side panel shows how a question moves through the system. The chat shows the sources, the path taken and the time it took.",
     },
   },
 ];
@@ -984,15 +984,15 @@ export const evaluation = {
   ],
   links: { live: null, repo: null },
   lede:
-    "For five years all my tests used one simple rule. If you run a test two times you get the same answer. Coding agents do not follow that rule. Most of what I know as a tester still works but first I had to change what a pass means.",
+    "For five years all my tests used one simple rule. If you run a test two times, you get **the same answer**. Coding agents **do not follow that rule**. Most of what I know as a tester still works, but first I had to change what a pass means.",
   problem: [
-    "So the first thing you asked is why agents are hard to test. With normal software one input gives one correct output. That makes a test a simple check that two values are equal. An agent can give many correct outputs. Two agents can solve the same task in different ways with different commands and different files and both can be right. If I check the transcript I fail good work. If I check nothing I only measure a feeling.",
-    "The second problem is worse to me because you cannot see it. When a run fails you do not know at first who is wrong. It can be the agent or it can be the environment. Maybe a network call was flaky or a file stayed behind from the last trial. Maybe the clock was off or a version moved. If I do not remove these things the score tells you about my setup and not about the model.",
+    "Why are agents hard to test? With normal software, one input gives one correct output. So a test is a simple check that two values are equal. An agent can give **many correct outputs**. Two agents can solve the same task with different commands and files, and both can be right. If I check the steps, I **fail good work**. If I check nothing, I only measure a feeling.",
+    "The second problem is worse, because **you cannot see it**. When a run fails, you do not know at first who is wrong. It can be the agent or the environment. Maybe a network call failed or a file was left over from the last trial. Maybe the clock was off or a version changed. If I do not remove these things, the score tells you about **my setup**, not about the model.",
   ],
   approach: {
     p: [
-      "You also asked what I actually make. I make tasks and each task has four parts which always go together. There is a written spec and a Docker environment. There is a reference solution and a set of automated tests that decide pass or fail. If one part is missing it is not an evaluation. It is only a story.",
-      "The reference solution is not there as documentation. It is the control. I run the tests against a solution that I know is good. If the tests fail on it then the tests are wrong and not the agent. I find that out before anyone blames the agent for my mistake.",
+      "What do I actually make? I make **tasks**, and each task has **four parts** that always go together. There is a written spec and a Docker environment. There is a reference solution and a set of automated tests that decide pass or fail. If one part is missing, it is not an evaluation. It is only a story.",
+      "The reference solution is not there as documentation. **It checks the tests.** I run the tests against a solution that I know is good. If they fail on it, the **tests are wrong**, not the agent. I find that out before anyone blames the agent for my mistake.",
     ],
     diagram: `task/
 ├── spec.md            what the agent must do in plain words
@@ -1017,38 +1017,38 @@ export const evaluation = {
     {
       n: "01",
       h: "How do I check the work when there is more than one right way?",
-      p: "I check the result and not the steps. When the agent stops my tests look at what is true. Does the endpoint give back the right shape? Does the file have the right content? Did the process exit clean and did the migration run? I do not care which commands got it there. This lets two good approaches both pass and a wrong result still fails. It is the same idea as when you test behaviour and not the implementation.",
+      p: "I check the **result, not the steps**. When the agent stops, my tests look at what is true. Does the endpoint give back the right shape? Does the file have the right content? Did the process exit cleanly, and did the database update run? I do not care which commands got it there. So two good approaches **both pass**, and a wrong result still fails.",
     },
     {
       n: "02",
       h: "How do I make the results the same every time?",
-      p: "I do not hope for it. I build it. I pin the base image and the version of every dependency. The agent gets no network while it works. Each trial gets a clean container and nothing carries over from the last run. I take out every cause of change that is not the agent. So when a run fails it can only mean one thing.",
+      p: "I do not hope for it. **I build it.** I fix the base image and the version of every dependency. The agent gets **no network** while it works. Each trial gets a **clean container**, and nothing carries over from the last run. I remove every cause of change that is not the agent. So a failed run can only mean one thing.",
     },
     {
       n: "03",
       h: "What kind of cases do I write?",
-      p: "I aim at the places where agents really break. One is a long task where the agent loses track halfway through. Another is when the agent guesses the state of the environment and does not check it. The third is how it recovers when a tool call fails. I write boundary and negative and exploratory cases for these. A task that only tests the happy path tells you nothing new because the model was already trained on happy paths.",
+      p: "I aim at the places where **agents really break**. One is a long task where the agent loses track halfway. Another is when the agent guesses the state of the environment and does not check it. The third is how it recovers when a tool call fails. I write edge, negative and exploratory cases for these. A task that only tests the easy path tells you nothing new, because the model was already trained on it.",
     },
     {
       n: "04",
       h: "What do I do with a flaky test?",
-      p: "To me a flaky test is a broken test. If a test fails one run in twenty it is worse than no test. It turns noise from the environment into a score and the score looks real. So I fix the flake or I pull the task out. I do not run it again and again until it goes green.",
+      p: "To me, a test that fails at random is a **broken test**. If it fails one run in twenty, it is **worse than no test**. It turns noise into a score, and the score looks real. So I fix it or I remove the task. I do not run it again and again until it passes.",
     },
     {
       n: "05",
       h: "How do I know a task is not too easy or too hard?",
-      p: "I use the reference solution to measure it. If every agent passes a task with no effort it tells you nothing. If no agent can pass it that also tells you nothing. The reference shows how much work the task really is. That way my set has easy and hard tasks and does not all sit at the easy end which is what happens when you only write what is quick to write.",
+      p: "I use the reference solution to **measure it**. If every agent passes a task with no effort, it tells you nothing. If no agent can pass it, that also tells you nothing. The reference shows how much work the task really is. So my set has **easy and hard** tasks, not only the ones that are quick to write.",
     },
   ],
   proof: {
-    p: "The last thing you asked was what still works from normal testing and what does not. Here is my honest list.",
+    p: "What still works from normal testing, and what does not? **Here is my honest list.**",
     bullets: [
-      "**Still works:** boundary analysis and negative cases and equivalence partitioning. I still ask what the inputs really look like before I write a single check.",
+      "**Still works:** edge values, negative cases and grouping similar inputs. I still ask what the inputs really look like before I write a single check.",
       "**Still works:** I treat the test environment like production code. It is pinned and you can reproduce it. Someone reviews it and someone owns it.",
       "**Still works:** I do not trust a green run that I never saw fail. If a test has not shown that it can fail it is not proof of anything.",
       "**Does not work:** exact match checks. There is a set of right answers and not only one value.",
-      "**Does not work:** one run as proof. The agent does not give the same output each time so the pass or fail rule must stay stable across many runs. Only then does one result mean something.",
-      "**New for me:** the reference solution as a control on the tests. It is the closest thing I have to a unit test for the test.",
+      "**Does not work:** one run as proof. The agent does not give the same output each time, so the pass rule must stay stable across many runs.",
+      "**New for me:** using the reference solution to check the tests. It is the closest thing I have to a test for the test.",
     ],
   },
   scope: null,
@@ -1112,7 +1112,7 @@ export const hobbies = [
 export const systems = {
   folio: "§ System design",
   intro:
-    "Fast is only useful if the shape is right. Three of the systems above, drawn out — the boundaries, the data flow, and the decisions that hold them together. Each links to the full case study.",
+    "Here is how three of the projects above are **built inside**. Speed only helps if the design is right. Each one shows the main parts, how data moves, and the **key decisions**. Each one links to the full case study.",
   picks: [
     {
       slug: "squared-up",
@@ -1160,7 +1160,7 @@ export const systemDesigns = systems.picks.map(({ slug, concerns }) => {
 export const roles = [
   {
     co: "Handshake AI",
-    line: "I build Dockerised test environments that show how well AI coding agents plan, act and recover from their own mistakes.",
+    line: "I build **test setups** that show how well AI coding agents plan, act and recover from their own mistakes.",
     role: "QA Engineer — AI Agent Evaluation (Contract)",
     dates: "Mar 2026 — Present",
     loc: "Remote",
@@ -1173,7 +1173,7 @@ export const roles = [
   },
   {
     co: "Grey Orange",
-    line: "I built automated regression suites for warehouse and robot software, which cut manual testing effort by 60 to 70 percent.",
+    line: "I built automated tests for warehouse and robot software. They **cut manual testing work by 60 to 70 percent**.",
     role: "Software Engineer — QA / SDET",
     dates: "Sep 2025 — Dec 2025",
     loc: "Gurugram, India",
@@ -1187,7 +1187,7 @@ export const roles = [
   },
   {
     co: "Shway",
-    line: "I built the social events app from zero and shipped it to the App Store and Google Play, where real people use it to meet up. I own it end to end, I cut the city page list from 1,394 milliseconds to 63, and I act on live user feedback.",
+    line: "I built the social events app **from zero** and shipped it to the **App Store and Google Play**, where real people use it to meet up. I own it end to end. I cut the load time of the city page list from **1,394 milliseconds to 63**. I act on feedback from live users.",
     role: "Software Engineer — Quality Assurance",
     dates: "Jun 2023 — Sep 2025",
     loc: "Remote",
@@ -1201,7 +1201,7 @@ export const roles = [
   },
   {
     co: "Yellow.ai",
-    line: "I tested and signed off chatbot releases for enterprise clients before they went live.",
+    line: "I tested chatbot releases for large companies and **approved them** before they went live.",
     role: "Customer Success Engineer",
     dates: "Jul 2021 — Jun 2023",
     loc: "Remote",
@@ -1241,7 +1241,7 @@ export const testimonials = [
 export const claudeSays = {
   folio: "§ A second opinion",
   intro:
-    "I use Claude every day to build and to check my work. So I asked it a plain question: what do you make of the person you work with? Here is its answer, in its own words.",
+    "I use Claude every day to build and to check my work. So I asked it a plain question: **what do you make of the person you work with?** Here is its answer, in its own words.",
   label: "Written by Claude",
   link: {
     label: "Read what Claude says about me",
@@ -1252,7 +1252,7 @@ export const claudeSays = {
 
 export const skills = {
   note:
-    "Full-stack, end to end: the interface, the API, the data, the AI layer, and the test-and-deploy chain that keeps it all running.",
+    "I work on **every layer** of a product. That covers the screens, the server, the data, the AI parts, and the testing and release steps that keep it running.",
   education: {
     school: "SRM Institute of Science and Technology",
     detail: "B.E. Computer Engineering · 2017–2021",

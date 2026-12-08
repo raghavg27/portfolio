@@ -1,4 +1,5 @@
 import { testimonials } from "@/data/content";
+import Lines from "@/components/Lines";
 
 export default function Testimonials() {
   return (
@@ -14,7 +15,9 @@ export default function Testimonials() {
         <div className="quotes stagger ruled">
           {testimonials.map((t) => (
             <figure className="quote" key={t.name}>
-              <blockquote>{t.quote}</blockquote>
+              <blockquote>
+                <Lines text={t.quote} />
+              </blockquote>
               <figcaption className="who">
                 <b>{t.name}</b>
                 {t.role}
