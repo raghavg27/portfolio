@@ -73,7 +73,7 @@ export const hero = {
     "Speed from the tools. Judgment from experience. I build products that hold up in production. Now that AI takes care of the code, I care about the system around it: how it is designed, who can see the data, how it holds up against attack, and whether users can trust it.",
   figures: [
     { n: "5 yrs", lines: ["Building, shipping products"] },
-    { n: "6 Products", lines: ["Shipped", "from spec to working software"] },
+    { n: "7 Products", lines: ["Shipped", "from spec to working software"] },
     { n: "1 Goal", lines: ["Ship trust: secure, private, and honest products"] },
   ],
   // The link rows under the figures. `external` opens in a new tab.
@@ -83,10 +83,10 @@ export const hero = {
       links: [
         { label: "Shway App", href: "/work/shway" },
         { label: "Wishcode", href: "https://wishcode-ai.vercel.app", external: true },
-        { label: "Steno", href: "/work/steno" },
         { label: "GitIssue", href: "https://report-git-issue.vercel.app", external: true },
-        { label: "Git Guide", href: "/work/git-guide" },
+        { label: "Steno", href: "/work/steno" },
         { label: "Equity Crew", href: "/work/equity-crew" },
+        { label: "Git Guide", href: "/work/git-guide" },
       ],
     },
     {
@@ -1040,6 +1040,22 @@ export const ventures = caseStudies.map((c) => ({
   appStore: c.links.appStore,
   playStore: c.links.playStore,
 }));
+
+// Side projects. A small row under the Building grid, with no case study.
+export const hobbies = [
+  {
+    name: "Song Hop",
+    line: "Paste a song or album link and get the same music on Spotify, Apple Music and YouTube Music.",
+    live: "https://song-stream-eta.vercel.app",
+    repo: "https://github.com/raghavg27/song-stream",
+  },
+  {
+    name: "Hisaab",
+    line: "A tracker for teen patti nights that records who owes what. It moves no money.",
+    live: "https://hisaab-liart-kappa.vercel.app",
+    repo: "https://github.com/raghavg27/hisaab",
+  },
+];
 
 // -----------------------------------------------------------------------------
 // The Systems band — the system-design showcase. Like `ventures`, it is a

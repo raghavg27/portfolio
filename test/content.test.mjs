@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { caseStudies, hero, roles, services, ventures } from "../data/content.js";
+import { caseStudies, hero, hobbies, roles, services, ventures } from "../data/content.js";
 
 test("the shway study is the app, with store links", () => {
   const s = caseStudies.find((c) => c.slug === "shway");
@@ -46,4 +46,14 @@ test("wishcode and gitissue are full case studies with live and code links", () 
     assert.ok(s.approach.diagram.split("\n").every((l) => l.length <= 62));
     assert.doesNotMatch(JSON.stringify(s), /—|n[’']t\b/);
   }
+});
+
+test("home page lists live work in order, counts seven, and shows hobby work", () => {
+  assert.deepEqual(hero.rows[0].links.map((l) => l.label),
+    ["Shway App", "Wishcode", "GitIssue", "Steno", "Equity Crew", "Git Guide"]);
+  assert.equal(hero.figures[1].n, "7 Products");
+  assert.deepEqual(hobbies.map((h) => [h.name, h.live, h.repo]), [
+    ["Song Hop", "https://song-stream-eta.vercel.app", "https://github.com/raghavg27/song-stream"],
+    ["Hisaab", "https://hisaab-liart-kappa.vercel.app", "https://github.com/raghavg27/hisaab"],
+  ]);
 });

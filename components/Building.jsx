@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { building, ventures } from "@/data/content";
+import { building, hobbies, ventures } from "@/data/content";
 
 export default function Building() {
   return (
@@ -79,6 +79,26 @@ export default function Building() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="hobbies reveal">
+          <span className="folio">Hobby work</span>
+          <ul>
+            {hobbies.map((h) => (
+              <li key={h.name}>
+                <h3>{h.name}</h3>
+                <p>{h.line}</p>
+                <div className="hobby-links">
+                  <a href={h.live} target="_blank" rel="noopener noreferrer">
+                    Visit site <span className="arw">↗</span>
+                  </a>
+                  <a href={h.repo} target="_blank" rel="noopener noreferrer">
+                    View on GitHub <span className="arw">↗</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="ventures-foot reveal">
