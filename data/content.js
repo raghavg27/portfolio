@@ -45,7 +45,7 @@ export const cta = {
     arw: "↗",
   },
   services: { label: "See services", href: "#services", arw: "↓" },
-  hire: { label: "Hire me", href: "#contact", arw: "→" },
+  getResume: { label: "Get resume", cv: true, arw: "→" },
   resume: { label: "Get my resume", cv: true, arw: "→" },
   resumeShort: { label: "Resume", cv: true, arw: "→" },
   linkedin: {
