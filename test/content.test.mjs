@@ -26,3 +26,24 @@ test("home page separates the app from the landing page", () => {
   const line = roles.find((r) => r.co === "Shway").line;
   assert.ok(line.includes("1,394") && line.includes("63") && !line.includes("30 milliseconds"));
 });
+
+test("projects show in the order the owner selected", () => {
+  const order = ["shway", "wishcode", "squared-up", "gitissue", "steno", "equity-crew", "git-guide"];
+  assert.deepEqual(ventures.map((v) => v.slug), order);
+});
+
+test("wishcode and gitissue are full case studies with live and code links", () => {
+  for (const [slug, name, live] of [
+    ["wishcode", "Wishcode", "https://wishcode-ai.vercel.app"],
+    ["gitissue", "GitIssue", "https://report-git-issue.vercel.app"],
+  ]) {
+    const s = caseStudies.find((c) => c.slug === slug);
+    assert.equal(s.name, name);
+    assert.equal(s.status, "Live · open source");
+    assert.deepEqual(s.links, { live, repo: `https://github.com/raghavg27/${slug}` });
+    assert.ok(s.problem.length && s.approach.p.length && s.approach.diagram);
+    assert.ok(s.decisions.length >= 5 && s.proof.bullets.length >= 4);
+    assert.ok(s.approach.diagram.split("\n").every((l) => l.length <= 62));
+    assert.doesNotMatch(JSON.stringify(s), /—|n[’']t\b/);
+  }
+});

@@ -371,6 +371,96 @@ export const caseStudies = [
   },
 
   {
+    slug: "wishcode",
+    name: "Wishcode",
+    tag: "A public list of app wishes",
+    status: "Live · open source",
+    card:
+      "People post the app that they want in one sentence, with no account. Others add a me-too, developers claim the wish and post a live link, and the people who asked decide if it works. Next.js on Supabase, with duplicate suggestions that match meaning and not only words.",
+    meta: [
+      ["Stack", "Next.js · Supabase · pgvector"],
+      ["Accounts", "None to make a wish"],
+      ["Proof of done", "Voted by the people who asked"],
+    ],
+    links: { live: "https://wishcode-ai.vercel.app", repo: "https://github.com/raghavg27/wishcode" },
+    lede:
+      "People post the apps that they want. Developers build them. The hard part is to let a visitor with no account write to a public site, and still trust what the site shows.",
+    problem: [
+      "A person with an idea for an app has no good place to put it, and a developer who looks for something to build does not know what people want. A public list answers both, but only if it takes a few seconds to add to it.",
+      "A sign up form would stop most visitors. Without one, the same person can post again and again, vote many times or add spam. The site also shows links from developers that nobody has checked, so it needs a fair way to say which links work.",
+    ],
+    approach: {
+      p: [
+        "A wish is one sentence of 20 to 200 characters. Each wish shows how many people want it, which developers build it and what they finish. Developers sign in with GitHub. Visitors do not sign in at all.",
+        "The browser sends every write to the Next.js server. The server checks who is asking and calls a database function. The function applies the rate limits and does the write, so the rules sit in one place.",
+      ],
+      diagram: `Browser
+   │  Server Action (same-origin POST)
+   ▼
+Next.js server
+   │  device cookie or GitHub session
+   │  Turnstile check on each new wish
+   ├────────────► embed function (gte-small, 384 numbers)
+   ▼
+Postgres functions  (only the server can run them)
+   ├─ rate limits
+   ├─ similar wishes  (meaning first, then trigram)
+   ├─ wishes · me-toos · claims · links · votes
+   └─ triggers keep the counts and the status`,
+    },
+    decisions: [
+      {
+        n: "01",
+        h: "No account to make a wish.",
+        p: "The first write puts a random token in an `httpOnly` cookie. The database keeps only a SHA-256 hash of it. That is enough to allow one me-too for each device on each wish, and to know which visitor posted a wish. A visit that only reads gets no cookie.",
+      },
+      {
+        n: "02",
+        h: "The browser never talks to the database.",
+        p: "Row-level security is on for the tables and there are no policies, so the public key can read and write nothing. Every read and write goes through functions that only the server can run.",
+      },
+      {
+        n: "03",
+        h: "Find duplicates by meaning.",
+        p: "Two people say the same wish in different words. A Supabase Edge Function turns the text into numbers with the gte-small model, and wishes with a similarity of 0.89 or more show before you post, 3 at most. You can add a me-too to one of them or post yours anyway. If the function fails, a text match takes over, because a suggestion must never block a post.",
+      },
+      {
+        n: "04",
+        h: "The people who asked decide if it works.",
+        p: "A link starts as unverified. The vote of the wisher decides. If the wisher does not vote, 3 votes from people who added a me-too decide. A link that is voted down is folded behind a warning.",
+      },
+      {
+        n: "05",
+        h: "A claim does not lock a wish.",
+        p: "Many developers can claim the same wish, claims do not expire and a developer can post a link without a claim. One person who claims and then stops cannot block the others.",
+      },
+      {
+        n: "06",
+        h: "The database keeps the counts.",
+        p: "Triggers update the me-too, claim and link counts and the status of each wish. The numbers stay correct when many writes arrive together, whatever code made the write.",
+      },
+    ],
+    proof: {
+      p: "Anyone can write to this site, so the checks are about abuse as much as about features.",
+      bullets: [
+        "**Unit tests** with Vitest cover validation, votes, sign in, email and the bot check.",
+        "**A SQL smoke test** runs against a scratch database and rolls back all that it did.",
+        "**Rate limits** apply to each device, network and developer. A device can post 2 wishes a day and a shared network 20.",
+        "**No stored IP addresses.** Rate limits use a salted hash that expires within one day.",
+        "**Watching production:** Sentry for errors and PostHog for product analytics.",
+      ],
+    },
+    scope: null,
+    shot: {
+      src: "/work/wishcode-landing.png",
+      w: 2400,
+      h: 940,
+      alt: "The Wishcode landing page on a dark night sky. A large headline reads I wish there was an app that splits a dinner bill from a photo of the receipt, with a yellow Make a wish button below it.",
+      cap: "The landing page. The headline is the form: finish the sentence and make a wish.",
+    },
+  },
+
+  {
     slug: "squared-up",
     name: "Squared Up",
     tag: "UPI-native expense splitting",
@@ -474,6 +564,160 @@ backend/domain/    pure Python — zero Django imports
         "Hindi i18n strings, receipt OCR, bank linking, native apps",
       ],
     },
+    shot: null,
+  },
+
+  {
+    slug: "gitissue",
+    name: "GitIssue",
+    tag: "Spoken bug reports to GitHub issues",
+    status: "Live · open source",
+    card:
+      "Say what went wrong and GitIssue writes the GitHub issue. It follows the issue template of the repository, uses screen names that are really in the code and looks for duplicates first. Nothing goes to GitHub until you tap Post.",
+    meta: [
+      ["Stack", "Next.js · Supabase · Groq · Gemini"],
+      ["Posting", "Only after you approve"],
+      ["Tests", "Vitest · Playwright · Lighthouse"],
+    ],
+    links: { live: "https://report-git-issue.vercel.app", repo: "https://github.com/raghavg27/gitissue" },
+    lede:
+      "A tester finds a bug on a phone and has to type a long report on a small keyboard. GitIssue lets them say it, then writes the issue the way that the repository asks for it.",
+    problem: [
+      "Good bug reports take effort. They need steps, the screen, the device and the format that the maintainers want. On a phone, many of these are left out, and the same bug is often reported twice.",
+      "A model can write a tidy report from a few spoken words, but it can also invent a screen that does not exist. A report that looks sure and is wrong costs a developer more time than a short honest one.",
+    ],
+    approach: {
+      p: [
+        "You paste a repository link, or change `github.com` in the address of the page to the GitIssue address. You say or type what went wrong. You sign in with GitHub only when you want the draft.",
+        "The analyze step reads the issue templates, the contributing rules, the matching screen files and the recent issues, and searches for duplicates at the same time. One AI call then ranks the duplicates and writes the draft. You read it, change it and post it.",
+      ],
+      diagram: `Spoken or typed report
+   │
+   ▼
+/api/analyze        these run at the same time
+   ├─ repo templates, rules, recent issues
+   ├─ screen and route files that match the words
+   └─ search of open and closed issues
+   │
+   ▼
+One AI call         Groq first, Gemini as backup
+   │  keep only screen names and labels that exist
+   ▼
+Preview             edit, or ask for a change
+   │  you tap Post
+   ▼
+/api/post  ──►  new issue · comment · reopen · regression`,
+    },
+    decisions: [
+      {
+        n: "01",
+        h: "The AI cannot invent a screen.",
+        p: "A screen name stays in the draft only if it appears in the code that was scanned. Labels follow the same rule: only a label that the template or recent issues already use is kept. The check is plain code, so it does not depend on how well the model listens.",
+      },
+      {
+        n: "02",
+        h: "Look for the bug before you report it again.",
+        p: "Open and closed issues are searched first. For an open match you add your findings as a comment. For a closed match you reopen it if you have triage access or you opened it. If not, you comment or file a new issue marked as a possible regression.",
+      },
+      {
+        n: "03",
+        h: "One place writes to GitHub.",
+        p: "Only `/api/post` creates, comments or reopens, and the app calls it only after you tap Post. The issue carries your name, so you have the last word.",
+      },
+      {
+        n: "04",
+        h: "A failed AI does not lose the report.",
+        p: "Groq writes the draft first and Gemini is the backup, with a limit of 20 seconds for each call. If both fail, the draft holds the template of the repository and your own words, and you can edit and post it.",
+      },
+      {
+        n: "05",
+        h: "Protect the GitHub token.",
+        p: "The token is encrypted with AES-256-GCM before it is stored. It sits in a table that only the server can read.",
+      },
+      {
+        n: "06",
+        h: "Ask for sign in late.",
+        p: "You can open a repository and describe the bug first. The app asks for GitHub access only when it needs it, and your draft stays in the browser through the sign in.",
+      },
+    ],
+    proof: {
+      p: "The app posts under the name of a real person, so each step before the post is tested.",
+      bullets: [
+        "**Unit tests** cover the draft rules, duplicate choices, templates, encryption and rate limits.",
+        "**Database tests** run the migrations and check them.",
+        "**End-to-end tests** with Playwright cover accessibility, security and use without JavaScript.",
+        "**CI on every push** runs lint, type check, unit tests, build and end-to-end tests.",
+        "**A Lighthouse budget** for speed is checked with one command.",
+        "**Rate limit keys are hashes**, so no raw IP address or user ID is stored in that table.",
+      ],
+    },
+    scope: null,
+    shot: null,
+  },
+
+  {
+    slug: "steno",
+    name: "Steno",
+    tag: "Writing standard for AI prose",
+    status: "Shipped · on sale",
+    card:
+      "A writing standard that makes AI-generated prose read as though a person wrote it — used as a checklist while drafting, or as an editing pass over text that already sounds machine-written. Rules are tiered so structure and stance get fixed before cosmetic tells. Product, copy, brand and front end built end to end by one person.",
+    meta: [
+      ["Ships as", "Claude skill · portable prompt"],
+      ["Model", "One-time purchase"],
+      ["Built", "Product · copy · brand · front end"],
+    ],
+    links: { live: "https://steno-ai.vercel.app", repo: "https://github.com/raghavg27/steno" },
+    lede:
+      "A product, not a repository. Steno is a writing standard that stops AI prose announcing itself — sold as a one-time purchase, with the rules, the copy, the brand, the landing page and the payment flow all built by the person who wrote the rules.",
+    problem: [
+      "Everyone can tell when something was written by a language model and almost nobody can say why. It is not grammar. It is inflated openers, the rule of three, participial padding, uniform sentence rhythm, em dashes at twice human density — a dozen habits the model reaches for when it has nothing specific to say.",
+      "The advice that exists is vague: “write naturally”, “add personality”. Steno names twelve families of tells and gives each one a concrete substitution, so the fix is mechanical rather than a matter of taste you either have or do not.",
+    ],
+    approach: {
+      p: [
+        "Two artifacts. An instruction layer that sits in custom instructions, project instructions or a system prompt, so the model writes clean text from the start instead of you fixing it afterwards — shipped in four versions for ChatGPT, Claude projects and styles, a short variant for character limits, and a per-message variant for any chat. And a skills file that runs as an editing pass over text you already have, in the Claude Skills format, working as a plain prompt if you do not use skills.",
+      ],
+      diagram: null,
+    },
+    decisions: [
+      {
+        n: "01",
+        h: "Two hard constraints hold the whole thing together.",
+        p: "Nothing invented, nothing dropped. An edit changes how the prose reads, never what it says. That single rule is what makes the standard safe to run over someone else's copy, and it is why the editing pass returns text unchanged when the text is already clean instead of finding something to do.",
+      },
+      {
+        n: "02",
+        h: "Tiered rules, not a flat checklist.",
+        p: "Fixing em-dash density in a paragraph that has no stance is polish applied to a broken thing. The tiers force structure and stance first and leave cosmetic tells last, so the pass cannot produce prose that is locally clean and globally empty.",
+      },
+      {
+        n: "03",
+        h: "No claim about beating detectors.",
+        p: "Detector scores move and none of them publish their method, so any promise about them is a promise you cannot keep. Steno targets the part a writer can actually control — the patterns that make a human reader stop and think a bot wrote this. Refusing the easy marketing claim is the reason the honest one is worth something.",
+      },
+      {
+        n: "04",
+        h: "No app, no login, no subscription.",
+        p: "The product is text. Payment runs through Buy Me a Coffee — card or UPI — files unlock on the page as soon as it clears, and a copy goes to email. Wrapping an account system around it would have added a database, a support surface and a churn problem, for no benefit to anyone buying it.",
+      },
+      {
+        n: "05",
+        h: "The site is written in the standard it sells.",
+        p: "Three long-form guide pages double as the SEO surface and as the proof. If the copy read like AI output, the product would be its own counter-example — which is a useful kind of pressure to put on your own landing page.",
+      },
+    ],
+    proof: {
+      p: "The demonstration is the landing page, and it is falsifiable in one click.",
+      bullets: [
+        "**A live before/after the visitor can toggle.** On the full sample: 11 tells found, 118 words became 51, every claim kept.",
+        "**Hand-written HTML and CSS**, no build step and no dependencies — original SVG logo mark rendered out to a full favicon and app-icon set.",
+        "**Structured data for Product, FAQ, Article and breadcrumbs**, plus a sitemap and crawl rules that admit assistant bots.",
+        "**The Open Graph card is generated from source HTML** rather than hand-edited in an image tool, so it regenerates instead of drifting.",
+        "**Deployed on Vercel** with clean URLs, an explicit cache policy and security headers.",
+      ],
+    },
+    scope: null,
     shot: null,
   },
 
@@ -681,72 +925,6 @@ Cited answer + source URLs + route pill + response time`,
       alt: "The Git Guide Streamlit interface: a dark sidebar showing the pipeline diagram from user query through smart router, retriever and synthesiser to a cited answer, alongside a chat panel answering a question about caching npm dependencies in GitLab CI.",
       cap: "The Streamlit UI. The sidebar carries the live pipeline; the chat carries source chips, the route the query took, and the time it took.",
     },
-  },
-
-  {
-    slug: "steno",
-    name: "Steno",
-    tag: "Writing standard for AI prose",
-    status: "Shipped · on sale",
-    card:
-      "A writing standard that makes AI-generated prose read as though a person wrote it — used as a checklist while drafting, or as an editing pass over text that already sounds machine-written. Rules are tiered so structure and stance get fixed before cosmetic tells. Product, copy, brand and front end built end to end by one person.",
-    meta: [
-      ["Ships as", "Claude skill · portable prompt"],
-      ["Model", "One-time purchase"],
-      ["Built", "Product · copy · brand · front end"],
-    ],
-    links: { live: "https://steno-ai.vercel.app", repo: "https://github.com/raghavg27/steno" },
-    lede:
-      "A product, not a repository. Steno is a writing standard that stops AI prose announcing itself — sold as a one-time purchase, with the rules, the copy, the brand, the landing page and the payment flow all built by the person who wrote the rules.",
-    problem: [
-      "Everyone can tell when something was written by a language model and almost nobody can say why. It is not grammar. It is inflated openers, the rule of three, participial padding, uniform sentence rhythm, em dashes at twice human density — a dozen habits the model reaches for when it has nothing specific to say.",
-      "The advice that exists is vague: “write naturally”, “add personality”. Steno names twelve families of tells and gives each one a concrete substitution, so the fix is mechanical rather than a matter of taste you either have or do not.",
-    ],
-    approach: {
-      p: [
-        "Two artifacts. An instruction layer that sits in custom instructions, project instructions or a system prompt, so the model writes clean text from the start instead of you fixing it afterwards — shipped in four versions for ChatGPT, Claude projects and styles, a short variant for character limits, and a per-message variant for any chat. And a skills file that runs as an editing pass over text you already have, in the Claude Skills format, working as a plain prompt if you do not use skills.",
-      ],
-      diagram: null,
-    },
-    decisions: [
-      {
-        n: "01",
-        h: "Two hard constraints hold the whole thing together.",
-        p: "Nothing invented, nothing dropped. An edit changes how the prose reads, never what it says. That single rule is what makes the standard safe to run over someone else's copy, and it is why the editing pass returns text unchanged when the text is already clean instead of finding something to do.",
-      },
-      {
-        n: "02",
-        h: "Tiered rules, not a flat checklist.",
-        p: "Fixing em-dash density in a paragraph that has no stance is polish applied to a broken thing. The tiers force structure and stance first and leave cosmetic tells last, so the pass cannot produce prose that is locally clean and globally empty.",
-      },
-      {
-        n: "03",
-        h: "No claim about beating detectors.",
-        p: "Detector scores move and none of them publish their method, so any promise about them is a promise you cannot keep. Steno targets the part a writer can actually control — the patterns that make a human reader stop and think a bot wrote this. Refusing the easy marketing claim is the reason the honest one is worth something.",
-      },
-      {
-        n: "04",
-        h: "No app, no login, no subscription.",
-        p: "The product is text. Payment runs through Buy Me a Coffee — card or UPI — files unlock on the page as soon as it clears, and a copy goes to email. Wrapping an account system around it would have added a database, a support surface and a churn problem, for no benefit to anyone buying it.",
-      },
-      {
-        n: "05",
-        h: "The site is written in the standard it sells.",
-        p: "Three long-form guide pages double as the SEO surface and as the proof. If the copy read like AI output, the product would be its own counter-example — which is a useful kind of pressure to put on your own landing page.",
-      },
-    ],
-    proof: {
-      p: "The demonstration is the landing page, and it is falsifiable in one click.",
-      bullets: [
-        "**A live before/after the visitor can toggle.** On the full sample: 11 tells found, 118 words became 51, every claim kept.",
-        "**Hand-written HTML and CSS**, no build step and no dependencies — original SVG logo mark rendered out to a full favicon and app-icon set.",
-        "**Structured data for Product, FAQ, Article and breadcrumbs**, plus a sitemap and crawl rules that admit assistant bots.",
-        "**The Open Graph card is generated from source HTML** rather than hand-edited in an image tool, so it regenerates instead of drifting.",
-        "**Deployed on Vercel** with clean URLs, an explicit cache policy and security headers.",
-      ],
-    },
-    scope: null,
-    shot: null,
   },
 ];
 
