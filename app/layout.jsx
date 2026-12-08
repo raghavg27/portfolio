@@ -2,6 +2,7 @@ import { Fraunces, Newsreader, Space_Mono } from "next/font/google";
 
 import { services, site } from "@/data/content";
 import CvModal from "@/components/CvModal";
+import { plain } from "@/lib/text";
 import "./globals.css";
 
 // Self-hosted at build time — no request leaves the page for a font, and no
@@ -108,7 +109,7 @@ const personLd = {
     itemOffered: {
       "@type": "Service",
       name: s.name,
-      description: s.line,
+      description: plain(s.line),
       url: `${site.url}/#services`,
     },
   })),

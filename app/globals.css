@@ -639,3 +639,12 @@ code.ic{font-family:var(--mono);font-size:.82em;
   .resume-bar,.menu-btn,.mobile-nav{display:none !important}
   @page{size:A4;margin:12mm}
 }
+
+/* ---------- one sentence per line ---------- */
+.ln{display:block}
+.ln + .ln{margin-top:.4em}
+/* the first sentence of an opening paragraph says what the thing is */
+.hero .lede .ln:first-child,.study-lede .ln:first-child,.service p .ln:first-child,.now-lede p .ln:first-child,
+.workrow .body p .ln:first-child,.intro .ln:first-child{font-style:italic;color:var(--ink)}
+.hero .lede b,.intro b,.service p b,.law p b,.now-lede b,.now-anatomy b,.role p b,.claude-grid b,.skills-note b,
+.study b,.workrow b,.study-lede b{font-weight:600;color:var(--ink)}

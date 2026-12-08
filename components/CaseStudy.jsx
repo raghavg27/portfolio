@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import richText from "@/components/richText";
+import Lines from "@/components/Lines";
 
 // Renders one entry from `allStudies` in data/content.js. Every block below the
 // header is optional: a study with no diagram, plate, scope or repo simply
@@ -20,7 +20,9 @@ export default function CaseStudy({ study, index, total, prev, next }) {
 
         <h1>{study.name}</h1>
         <div className="rl">{study.tag}</div>
-        <p className="study-lede">{study.lede}</p>
+        <p className="study-lede">
+          <Lines text={study.lede} />
+        </p>
 
         <dl className="study-meta">
           {study.meta.map(([k, v]) => (
@@ -85,7 +87,7 @@ export default function CaseStudy({ study, index, total, prev, next }) {
         <section className="study-sec">
           <h2>The problem</h2>
           {study.problem.map((p, i) => (
-            <p key={i}>{richText(p)}</p>
+            <p key={i}><Lines text={p} /></p>
           ))}
         </section>
       ) : null}
@@ -94,7 +96,7 @@ export default function CaseStudy({ study, index, total, prev, next }) {
         <section className="study-sec">
           <h2>How it works</h2>
           {study.approach.p.map((p, i) => (
-            <p key={i}>{richText(p)}</p>
+            <p key={i}><Lines text={p} /></p>
           ))}
           {study.approach.diagram ? (
             <figure className="diagram">
@@ -114,7 +116,9 @@ export default function CaseStudy({ study, index, total, prev, next }) {
             loading="lazy"
             decoding="async"
           />
-          <figcaption>{study.shot.cap}</figcaption>
+          <figcaption>
+            <Lines text={study.shot.cap} />
+          </figcaption>
         </figure>
       ) : null}
 
@@ -126,7 +130,7 @@ export default function CaseStudy({ study, index, total, prev, next }) {
               <li key={d.n}>
                 <span className="n">{d.n}</span>
                 <h3>{d.h}</h3>
-                <p>{richText(d.p)}</p>
+                <p><Lines text={d.p} /></p>
               </li>
             ))}
           </ol>
@@ -136,10 +140,10 @@ export default function CaseStudy({ study, index, total, prev, next }) {
       {study.proof ? (
         <section className="study-sec">
           <h2>Proving it works</h2>
-          {study.proof.p ? <p>{richText(study.proof.p)}</p> : null}
+          {study.proof.p ? <p><Lines text={study.proof.p} /></p> : null}
           <ul className="proof">
             {study.proof.bullets.map((b, i) => (
-              <li key={i}>{richText(b)}</li>
+              <li key={i}><Lines text={b} /></li>
             ))}
           </ul>
         </section>
@@ -153,7 +157,7 @@ export default function CaseStudy({ study, index, total, prev, next }) {
               <div className="h">Built</div>
               <ul>
                 {study.scope.built.map((s, i) => (
-                  <li key={i}>{richText(s)}</li>
+                  <li key={i}><Lines text={s} /></li>
                 ))}
               </ul>
             </div>
@@ -161,7 +165,7 @@ export default function CaseStudy({ study, index, total, prev, next }) {
               <div className="h">Deferred</div>
               <ul>
                 {study.scope.deferred.map((s, i) => (
-                  <li key={i}>{richText(s)}</li>
+                  <li key={i}><Lines text={s} /></li>
                 ))}
               </ul>
             </div>

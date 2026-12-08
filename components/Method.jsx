@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { method } from "@/data/content";
+import Lines from "@/components/Lines";
 
 export default function Method() {
   return (
@@ -12,14 +13,16 @@ export default function Method() {
           </h2>
         </div>
 
-        <p className="intro reveal">{method.intro}</p>
+        <p className="intro reveal"><Lines text={method.intro} /></p>
 
         <div className="laws steps stagger ruled">
           {method.steps.map((step) => (
             <div className="law" key={step.no}>
               <div className="no">{step.no}</div>
               <h3>{step.h}</h3>
-              <p>{step.p}</p>
+              <p>
+                <Lines text={step.p} />
+              </p>
               {step.example && (
                 <p>
                   <Link className="example" href={step.example.href}>

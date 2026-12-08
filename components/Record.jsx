@@ -1,4 +1,5 @@
 import { roles } from "@/data/content";
+import Lines from "@/components/Lines";
 
 export default function Record() {
   return (
@@ -15,7 +16,9 @@ export default function Record() {
           {roles.map((r) => (
             <article className="role" key={r.co}>
               <div className="co">{r.co}</div>
-              <p>{r.line}</p>
+              <p>
+                <Lines text={r.line} />
+              </p>
             </article>
           ))}
         </div>

@@ -1,4 +1,5 @@
 import { now } from "@/data/content";
+import Lines from "@/components/Lines";
 
 // Sits directly under the hero. The AI-evaluation work is the pivot the whole
 // site argues for, so it gets the first section slot rather than waiting for
@@ -17,7 +18,9 @@ export default function Now() {
         <div className="now-grid">
           <div className="now-lede reveal">
             <div className="now-meta">{now.meta}</div>
-            <p>{now.lede}</p>
+            <p>
+              <Lines text={now.lede} />
+            </p>
             <a className="now-link" href={now.link.href}>
               {now.link.label} <span className="arw">{now.link.arw}</span>
             </a>
@@ -28,7 +31,9 @@ export default function Now() {
               <li key={a.k}>
                 <span className="ix">{String(i + 1).padStart(2, "0")}</span>
                 <span className="k">{a.k}</span>
-                <span className="v">{a.v}</span>
+                <span className="v">
+                  <Lines text={a.v} />
+                </span>
               </li>
             ))}
           </ol>

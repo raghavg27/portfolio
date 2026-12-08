@@ -6,6 +6,7 @@ import Colophon from "@/components/Colophon";
 import CtaButton from "@/components/CtaButton";
 import Motion from "@/components/Motion";
 import PageBar from "@/components/PageBar";
+import { plain } from "@/lib/text";
 
 export function generateStaticParams() {
   return allStudies.map((s) => ({ slug: s.slug }));
@@ -19,16 +20,16 @@ export async function generateMetadata({ params }) {
   const title = `${study.name} — ${study.tag} · Raghav Gupta`;
   return {
     title,
-    description: study.lede,
+    description: plain(study.lede),
     alternates: { canonical: `/work/${study.slug}` },
     openGraph: {
       type: "article",
       url: `/work/${study.slug}`,
       siteName: site.name.first + " " + site.name.last,
       title,
-      description: study.lede,
+      description: plain(study.lede),
     },
-    twitter: { card: "summary_large_image", title, description: study.lede },
+    twitter: { card: "summary_large_image", title, description: plain(study.lede) },
   };
 }
 

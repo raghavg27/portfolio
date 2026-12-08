@@ -1,4 +1,5 @@
 import { services, servicesSection } from "@/data/content";
+import Lines from "@/components/Lines";
 
 // First section under the hero. Where work exists, each card links to the work on
 // this site that proves the service.
@@ -20,7 +21,9 @@ export default function Services() {
             <article className="service" key={s.slug}>
               <span className="ix">{String(i + 1).padStart(2, "0")}</span>
               <h3>{s.name}</h3>
-              <p>{s.line}</p>
+              <p>
+                <Lines text={s.line} />
+              </p>
               <ul>
                 {s.deliverables.map((d) => (
                   <li key={d}>{d}</li>

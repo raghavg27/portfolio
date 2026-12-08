@@ -1,4 +1,5 @@
 import { claudeSays } from "@/data/content";
+import Lines from "@/components/Lines";
 
 // The one testimonial that is not from a person. It links out to a page that
 // Claude wrote, so the section is a pointer and not a copy of that text.
@@ -14,7 +15,9 @@ export default function ClaudeSays() {
         </div>
 
         <div className="claude-grid reveal">
-          <p>{claudeSays.intro}</p>
+          <p>
+            <Lines text={claudeSays.intro} />
+          </p>
           <a
             className="claude-card"
             href={claudeSays.link.href}

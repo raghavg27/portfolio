@@ -1,4 +1,5 @@
 import { systems, systemDesigns } from "@/data/content";
+import Lines from "@/components/Lines";
 
 // The system-design showcase. Native <details> keeps it a server component:
 // the first system is open, the rest expand on click with no JavaScript.
@@ -13,7 +14,7 @@ export default function Systems() {
           </h2>
         </div>
 
-        <p className="intro reveal">{systems.intro}</p>
+        <p className="intro reveal"><Lines text={systems.intro} /></p>
 
         <div className="systems-list reveal">
           {systemDesigns.map((s, i) => (
