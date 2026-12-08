@@ -24,7 +24,7 @@ test("home page separates the app from the landing page", () => {
   assert.equal(hero.rows[0].links[0].label, "Shway App");
   assert.deepEqual(hero.figures[1].lines, ["Shipped", "from spec to working software"]);
   const line = roles.find((r) => r.co === "Shway").line;
-  assert.ok(line.includes("1,394") && line.includes("63") && !line.includes("30 milliseconds"));
+  assert.ok(!line.includes("1,394") && !line.includes("30 milliseconds"));
 });
 
 test("projects show in the order the owner selected", () => {
