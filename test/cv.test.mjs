@@ -2,7 +2,7 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { requestCv } from "../lib/cv.js";
 
-const opts = { apiKey: "re_test", ownerEmail: "owner@example.com", pdf: Buffer.from("pdf") };
+const opts = { apiKey: "re_test", ownerEmail: "owner@example.com", ownerPhone: "+91 00000 00000", pdf: Buffer.from("pdf") };
 const visitor = { name: "Asha", email: "Asha@Example.com" };
 let calls;
 let failPath;
@@ -24,6 +24,8 @@ test("sends the PDF, saves the contact and tells the owner", async () => {
   assert.deepEqual(calls[0].body.to, ["asha@example.com"]);
   assert.equal(calls[0].body.attachments[0].content, Buffer.from("pdf").toString("base64"));
   assert.doesNotMatch(calls[0].body.text, /Asha/);
+  assert.equal(calls[0].body.subject, "Resume - Raghav Gupta");
+  assert.match(calls[0].body.text, /owner@example\.com or by phone at \+91 00000 00000/);
   assert.deepEqual(calls[2].body.to, ["owner@example.com"]);
 });
 

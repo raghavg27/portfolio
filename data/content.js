@@ -46,8 +46,8 @@ export const cta = {
   },
   services: { label: "See services", href: "#services", arw: "↓" },
   hire: { label: "Hire me", href: "#contact", arw: "→" },
-  resume: { label: "Get my CV", cv: true, arw: "→" },
-  resumeShort: { label: "CV", cv: true, arw: "→" },
+  resume: { label: "Get my resume", cv: true, arw: "→" },
+  resumeShort: { label: "Resume", cv: true, arw: "→" },
   linkedin: {
     label: "Message on LinkedIn",
     href: "https://linkedin.com/in/raghavg27/",

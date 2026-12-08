@@ -10,6 +10,7 @@ export async function POST(request) {
   const { status, error } = await requestCv(input, {
     apiKey: process.env.RESEND_API_KEY,
     ownerEmail: site.email,
+    ownerPhone: site.phone,
     pdf,
   });
   return Response.json(error ? { error } : { ok: true }, { status });

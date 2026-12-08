@@ -49,13 +49,13 @@ export default function CvModal() {
       >
         Close
       </button>
-      <h2 id="cv-modal-title">Get my CV</h2>
+      <h2 id="cv-modal-title">Get my resume</h2>
 
       {status === "sent" ? (
         <p role="status">Sent. Please check your inbox, and your spam folder too.</p>
       ) : (
         <form onSubmit={onSubmit}>
-          <p>Enter your details and I will email the CV to you right away.</p>
+          <p>Enter your details and I will email my resume to you right away.</p>
           <label>
             Name
             <input name="name" required maxLength={80} autoComplete="name" />
@@ -74,7 +74,7 @@ export default function CvModal() {
           />
           {error ? <p role="alert" className="cv-modal-error">{error}</p> : null}
           <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Email me the CV"}
+            {status === "sending" ? "Sending..." : "Email me the resume"}
           </button>
         </form>
       )}

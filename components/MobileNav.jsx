@@ -111,7 +111,7 @@ export default function MobileNav() {
             </a>
             <button type="button" data-cv onClick={close}>
               <span className="idx">{String(nav.length + 2).padStart(2, "0")}</span>
-              CV
+              Resume
             </button>
           </nav>
 
